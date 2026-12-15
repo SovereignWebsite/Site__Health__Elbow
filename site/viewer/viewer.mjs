@@ -5,6 +5,7 @@ import * as THREE from '../assets/vendor/three/0.180.0/three.module.min.js';
 const MODEL = '../assets/models/elbow-right.json';
 const H3 = '../data/h3/series-0p36-0p25-100.json';
 const H3_SLOW = 20;
+const RAJAGOPAL_PS_OFFSET = -90;
 const $ = (id) => document.getElementById(id);
 const status = $('status'), picked = $('picked');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -154,7 +155,8 @@ function resize() {
 function render() { resize(); renderer.render(scene, camera); }
 window.addEventListener('resize', render);
 
-// The H3 stroke (synthetic), slowed down. pro_sup waits on Simulation's answer about its zero (see the note).
+// The H3 stroke (synthetic), slowed down. Rajagopal2016's pro_sup_r is 0 at full supination and 90 at neutral
+// (cl-1.health.simulation, checked in OpenSim 4.6, 15 Dec 2026), so this rig's pro_sup = pro_sup_r - 90.
 let series = null, playing = 0;
 async function playH3() {
   const note = $('h3-note');
@@ -162,23 +164,24 @@ async function playH3() {
     series = series || await (await fetch(H3, { credentials: 'omit' })).json();
   } catch { note.textContent = 'The stroke file did not load.'; return; }
   const s = series.series.baseline, samples = s.samples, T = s.duration_s;
-  note.textContent = `${series.label} Baseline case, ${(T * 1000).toFixed(0)} ms, shown ${H3_SLOW} times slower. Elbow flexion from the run; forearm rotation held, until Simulation confirms where its pro_sup zero is.`;
+  note.textContent = `${series.label} Baseline case, ${(T * 1000).toFixed(0)} ms, shown ${H3_SLOW} times slower. The forearm turns from full supination (-90 here) to 30 degrees short of thumb up (-30): it never pronates.`;
   const at = (t) => {
     let i = samples.findIndex((x) => x.t >= t);
     if (i <= 0) return samples[i < 0 ? samples.length - 1 : 0];
     const a = samples[i - 1], b = samples[i], k = (t - a.t) / (b.t - a.t);
-    return { elbow_flex_r: a.elbow_flex_r + k * (b.elbow_flex_r - a.elbow_flex_r) };
+    return { elbow_flex_r: a.elbow_flex_r + k * (b.elbow_flex_r - a.elbow_flex_r), pro_sup_r: a.pro_sup_r + k * (b.pro_sup_r - a.pro_sup_r) };
   };
-  if (reduceMotion) { setPose({ elbow_flex: samples.at(-1).elbow_flex_r }); render(); return; }
+  const toPose = (x) => ({ elbow_flex: x.elbow_flex_r, pro_sup: x.pro_sup_r + RAJAGOPAL_PS_OFFSET });
+  if (reduceMotion) { setPose(toPose(samples.at(-1))); render(); return; }
   const id = ++playing, start = performance.now();
   const step = (now) => {
     if (id !== playing) return;
     const t = Math.min(T, ((now - start) / 1000) / H3_SLOW);
-    setPose({ elbow_flex: at(t).elbow_flex_r });
+    setPose(toPose(at(t)));
     render();
     if (t < T) requestAnimationFrame(step);
   };
-  setPose({ elbow_flex: samples[0].elbow_flex_r });
+  setPose(toPose(samples[0]));
   requestAnimationFrame(step);
 }
 
@@ -206,7 +209,8 @@ async function main() {
     (name === 'humerus' ? scene : name === 'ulna' ? flexPivot : radiusPivot).add(m);
   }
   const c = r.carrying_angle_deg;
-  $('carry').textContent = `about ${Math.abs(c).toFixed(0)} degree${Math.abs(c) >= 1.5 ? 's' : ''} ${c < 0 ? 'the other way (varus)' : 'valgus'}`;
+  const deg1 = `${Math.abs(c).toFixed(0)} degree${Math.abs(c) >= 1.5 ? 's' : ''}`;
+  $('carry').textContent = c < 0 ? `about ${deg1} the other way: the forearm angles very slightly towards the body (varus), not away from it` : `about ${deg1} (valgus)`;
   status.textContent = '';
   for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => setView(b.dataset.view));
   $('flex').addEventListener('input', (e) => { playing++; setPose({ elbow_flex: +e.target.value }); render(); });
