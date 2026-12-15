@@ -144,7 +144,8 @@ for name, _ in BONES:
     q = np.round((m.vertices - fe_c) * 1e4).astype(int)  # 0.1 mm steps
     out['bones'][name] = dict(meta[name], triangles=len(m.faces), positions=q.ravel().tolist(),
                               indices=m.faces.ravel().tolist(), scale=1e-4)
-dest = Path(__file__).resolve().parents[2] / 'site/assets/models/elbow-right.json'
-dest.write_text(json.dumps(out, separators=(',', ':')) + '\n')
-print(json.dumps(out['rig'], indent=1))
-print({n: out['bones'][n]['triangles'] for n in out['bones']}, dest.stat().st_size, 'bytes')
+if __name__ == '__main__':  # tools/humerus/build_shared.py imports the measurements without writing
+    dest = Path(__file__).resolve().parents[2] / 'site/assets/models/elbow-right.json'
+    dest.write_text(json.dumps(out, separators=(',', ':')) + '\n')
+    print(json.dumps(out['rig'], indent=1))
+    print({n: out['bones'][n]['triangles'] for n in out['bones']}, dest.stat().st_size, 'bytes')
