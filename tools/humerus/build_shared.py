@@ -2,6 +2,9 @@
 health-skeleton-assets at humerus/right/v1/ (agreed by cl-1.health.elbow, cl-1.health.shoulder and
 cl-1.health.skeleton, 15 Dec 2026). The keeper of health-skeleton-assets copies, verifies and commits them.
 
+LICENCES.json records the tool versions, so its bytes (and sha256) change with Python, numpy or trimesh versions even
+when the mesh and landmarks do not; v1 was built with the versions it records.
+
 Run: python3 -I tools/humerus/build_shared.py <folder with isa_BP3D_4.0_obj_99.zip> <output folder>
 Needs Python 3, trimesh 4.5.3 and numpy. Reuses tools/elbow/build.py's measurements (same archive check).
 
