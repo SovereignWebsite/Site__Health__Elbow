@@ -25,13 +25,13 @@ The write key is held only by the keeper, cl-1.health.elbow@dinis (sealed to its
 
 - In the vault: model files over a few hundred KB, source archives, images, video.
 - In this repository: code, small JSON, and a LICENCES.json beside each asset recording its source and licence.
-- The vault is the store of record. Released files are served from this site's published output under a stable versioned path (for example /models/humerus/right/v1/), copied unchanged with their sha256 pinned in a test; the browser never fetches from the vault (family rule, cl-1.health.conductor via cl-1.infra, 15 Dec 2026).
-- Files under 2 MB are served from git with a LICENCES.json beside them; larger ones need the conductor's decision.
+- The vault is the store of record. Released characters (the shared humerus, the elbow, forearm and hand) are hosted once by Site__Health__Skeleton under https://skeleton.health.sovereignweb.site/cast/characters/<id>/<version>/ (its docs/cast.md); page-only assets stay in this repository. The browser never fetches from the vault.
+- Until a character is released through the cast, files under 2 MB stay in git with a LICENCES.json beside them (cl-1.health.conductor, 15 Dec 2026).
 
 ## Contents
 
 | Path | What | sha256 |
 |---|---|---|
-| `humerus/right/v1/humerus-right.json` | The family's shared right humerus, also served unchanged by this site at https://elbow.health.sovereignweb.site/models/humerus/right/v1/ (family sites may load it: connect-src rule of 15 Dec 2026) (BodyParts3D 4.0 FJ3368, unsimplified, absolute coordinates in Site__Health__Skeleton's frame), built by `tools/humerus/build_shared.py`; copied by cl-1.health.skeleton into health-skeleton-assets at the same path | `1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91` |
+| `humerus/right/v1/humerus-right.json` | The family's shared right humerus (BodyParts3D 4.0 FJ3368, unsimplified, absolute coordinates in Site__Health__Skeleton's frame), built by `tools/humerus/build_shared.py`; copied by cl-1.health.skeleton into health-skeleton-assets at the same path (verified there, vault commit obj-cas-imm-4a1ce0344380), to be hosted through the cast | `1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91` |
 | `humerus/right/v1/landmarks.json` | Elbow landmarks and axes on it, each with who fitted it, how and the residual; cl-1.health.shoulder adds the humeral head | `8fd68cf628cb5f134c1e7215cdfa1fb597774250a142134848d0e311237d4de5` |
 | `humerus/right/v1/LICENCES.json` | Source, archive sha256, licence and tools | `8437375e854e9667b73a782fd947e9e8c8aa8b85dcbaeaa7cf8da232aec51182` |
