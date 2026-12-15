@@ -6,9 +6,10 @@ The same archive and the same frame as Site__Health__Skeleton (tools/atlas/build
 +X the body's left. No simplification: release 4.0 publishes only this reduced set, so these are its full meshes.
 
 The rig is measured from the bones, not taken from a paper:
+- elbow_flex: 0 is where these bones are straight, so it can differ from the Rajagopal model's zero.
 - elbow_flex: about the line through the most medial and most lateral points of the distal humerus (the
   epicondyles, as in the ISB humerus frame, Wu et al. 2005, doi 10.1016/j.jbiomech.2004.05.042), placed at the
-  centre of a circle fitted to the distal articular surface (trochlea and capitulum). An approximation of the
+  centre of a circle fitted to the outer distal articular surface (trochlea and capitulum). An approximation of the
   real axis, which runs through the centres of the trochlea and capitulum.
 - pro_sup: about the line from the centre of the radial head to the centre of the ulnar head.
 - Rest pose: the angles of the bones as the archive has them, measured below.
@@ -61,13 +62,26 @@ dist = H[along > along.max() - 0.040]
 em, el = dist[(dist @ ml).argmax()], dist[(dist @ ml).argmin()]
 fe_dir = unit(em - el)  # lateral to medial
 
-# Centre: circle fit, in the plane across the axis, to the distal 18 mm of the middle 60% (trochlea and capitulum).
+# Centre: circle fit, in the plane across the axis, to the outer articular surface of the trochlea and capitulum:
+# the distal 18 mm measured along the humerus's own axis, the middle 60% across it, then only the outermost point
+# in each 10 degree sector around a first fit, so the inner groove of the trochlea does not pull the circle in
+# (review EL-4). The radius and RMS residual are recorded with the rig.
 s = H @ fe_dir; lo, hi = el @ fe_dir, em @ fe_dir; w = hi - lo
-sel = H[(H[:, 1] < H[:, 1].min() + 0.018) & (s > lo + .2 * w) & (s < hi - .2 * w)]
+sel = H[(along > along.max() - 0.018) & (s > lo + .2 * w) & (s < hi - .2 * w)]
 e1 = unit(np.cross(fe_dir, up)); e2 = np.cross(fe_dir, e1)
+def circle(P):
+    c = np.linalg.lstsq(np.c_[2 * P, np.ones(len(P))], (P ** 2).sum(1), rcond=None)[0]
+    return c[:2], float(np.sqrt(c[2] + c[0] ** 2 + c[1] ** 2))
 P = np.c_[sel @ e1, sel @ e2]
-c = np.linalg.lstsq(np.c_[2 * P, np.ones(len(P))], (P ** 2).sum(1), rcond=None)[0]
-fit_r = float(np.sqrt(c[2] + c[0] ** 2 + c[1] ** 2))
+c0, _ = circle(P)
+ang = np.degrees(np.arctan2(*(P - c0).T[::-1])); rad = np.linalg.norm(P - c0, axis=1)
+# The articular arc faces down and forwards: keep the half-circle centred between distal (down the shaft) and anterior.
+face = unit(np.array([hum_axis @ e1, hum_axis @ e2]) + np.array([np.array([0, 0, 1.]) @ e1, np.array([0, 0, 1.]) @ e2]))
+arc = (P - c0) @ face >= 0
+outer = [np.flatnonzero(m)[rad[m].argmax()] for b in range(-180, 180, 10) if (m := arc & (ang >= b) & (ang < b + 10)).any()]
+c2, fit_r = circle(P[outer])
+fit_rms = float(np.sqrt(((np.linalg.norm(P[outer] - c2, axis=1) - fit_r) ** 2).mean()))
+c = c2
 fe_c = c[0] * e1 + c[1] * e2 + (sel @ fe_dir).mean() * fe_dir
 
 hum_top = H[H[:, 1] > H[:, 1].max() - 0.030].mean(0)
@@ -116,13 +130,13 @@ out = dict(
                 attribution='BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International'),
     rig=dict(
         elbow_flex=dict(axis=r6(flex_sign * fe_dir), origin=[0, 0, 0], rest_deg=round(rest_flex, 1),
-                        moves=['ulna', 'radius'], fit_radius_mm=round(fit_r * 1000, 1)),
+                        moves=['ulna', 'radius'], fit_radius_mm=round(fit_r * 1000, 1), fit_rms_mm=round(fit_rms * 1000, 2), fit_points=len(outer)),
         pro_sup=dict(axis=r6(ps_sign * ps_dir), origin=r6(rad_head - fe_c), rest_deg=round(rest_ps, 1),
                      moves=['radius'], convention='Holzbaur 2005: 0 thumb up (neutral), +90 pronation, -90 supination'),
         carrying_angle_deg=round(carry, 1),
         carrying_angle_method='at 0 flexion and the rest forearm rotation; humerus shaft line to the elbow-centre to mid-wrist line, in the humerus frontal plane; valgus positive',
         landmarks=dict(medial_epicondyle=r6(em - fe_c), lateral_epicondyle=r6(el - fe_c),
-                       humeral_head_region=r6(hum_top - fe_c), radial_head=r6(rad_head - fe_c),
+                       humeral_head_region=r6(hum_top - fe_c), radial_head=r6(rad_head - fe_c), distal_radius=r6(rad_dist - fe_c),
                        ulnar_head=r6(uln_head - fe_c))),
     bones={})
 for name, _ in BONES:

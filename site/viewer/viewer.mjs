@@ -108,15 +108,24 @@ function setView(name) {
 
 const pointers = new Map();
 let dragged = 0, pinch = 0;
-canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); pointers.set(e.pointerId, [e.clientX, e.clientY]); dragged = 0; });
+// Pinch distance is measured afresh whenever the number of pointers changes (review EL-3).
+const setPointer = (id, xy) => { const n = pointers.size; if (xy) pointers.set(id, xy); else pointers.delete(id); if (pointers.size !== n) pinch = 0; };
+canvas.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return; // left button only (EL-7)
+  canvas.setPointerCapture(e.pointerId);
+  setPointer(e.pointerId, [e.clientX, e.clientY]);
+  if (pointers.size === 1) dragged = 0;
+});
 canvas.addEventListener('pointermove', (e) => {
   if (!pointers.has(e.pointerId)) return;
+  if (e.pointerType === 'mouse' && e.buttons === 0) { setPointer(e.pointerId, null); return; } // a lost release (EL-2)
+  if (pointers.size > 2) return; // three or more fingers: ignore (EL-3)
   const [x, y] = pointers.get(e.pointerId);
   pointers.set(e.pointerId, [e.clientX, e.clientY]);
   if (pointers.size === 2) {
     const [a, b] = [...pointers.values()];
     const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
-    if (pinch) orbit.dist = Math.max(0.08, Math.min(1.5, orbit.dist * pinch / d));
+    if (pinch && d) orbit.dist = Math.max(0.08, Math.min(1.5, orbit.dist * pinch / d));
     pinch = d; dragged += 10;
   } else {
     orbit.yaw -= (e.clientX - x) * 0.008;
@@ -125,9 +134,10 @@ canvas.addEventListener('pointermove', (e) => {
   }
   placeCamera();
 });
-const lift = (e) => { pointers.delete(e.pointerId); if (pointers.size < 2) pinch = 0; };
-canvas.addEventListener('pointerup', (e) => { if (dragged < 6 && pointers.size === 1) pick(e); lift(e); });
+const lift = (e) => setPointer(e.pointerId, null);
+canvas.addEventListener('pointerup', (e) => { if (dragged < 6 && pointers.size === 1 && pointers.has(e.pointerId)) pick(e); lift(e); });
 canvas.addEventListener('pointercancel', lift);
+canvas.addEventListener('lostpointercapture', lift); // EL-2
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); orbit.dist = Math.max(0.08, Math.min(1.5, orbit.dist * Math.exp(e.deltaY * 0.001))); placeCamera(); }, { passive: false });
 
 // Click or tap a bone to name it.

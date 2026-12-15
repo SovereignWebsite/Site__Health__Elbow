@@ -1,11 +1,15 @@
 [
  {
   "asset": "elbow-right.json",
-  "sha256": "91b753a0cc8ebcf3d5e7005de19ac44a30721ac11db498160ddb2e0d28f4eac0",
+  "sha256": "4db1c79fd0e50c07fd603f44777b5c4bb9d46ea294bbb52f6ce718b15269dbc2",
   "built_by": "tools/elbow/build.py",
   "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
   "source_sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
-  "parts": ["FJ3368 right humerus FMA23130", "FJ3349 right radius FMA23464", "FJ3391 right ulna FMA23467"],
+  "parts": [
+   "FJ3368 right humerus FMA23130",
+   "FJ3349 right radius FMA23464",
+   "FJ3391 right ulna FMA23467"
+  ],
   "version": "4.0",
   "retrieved": "2026-12-15",
   "licence": "CC-BY-4.0",
