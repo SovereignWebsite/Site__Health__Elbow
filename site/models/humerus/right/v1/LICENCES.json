@@ -1,0 +1,27 @@
+[
+ {
+  "asset": "humerus-right.json",
+  "sha256": "1a871005337642761a7c57deb98c79e0e105011b0c9b36302667282240029f91",
+  "built_by": "tools/humerus/build_shared.py (Site__Health__Elbow)",
+  "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "source_sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+  "part": "FJ3368 Right humerus FMA23130",
+  "version": "4.0",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, \u00a9 The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "changes": "One OBJ surface, unsimplified, turned to Y up and +Z anterior, converted mm to metres, stored as 0.1 mm integers.",
+  "tools": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "trimesh": "4.5.3"
+  }
+ },
+ {
+  "asset": "landmarks.json",
+  "sha256": "8fd68cf628cb5f134c1e7215cdfa1fb597774250a142134848d0e311237d4de5",
+  "built_by": "tools/humerus/build_shared.py (Site__Health__Elbow)",
+  "derived_from": "humerus-right.json",
+  "licence": "CC-BY-4.0 (derived from BodyParts3D; same attribution)"
+ }
+]
