@@ -1,0 +1,11 @@
+[
+ {
+  "asset": "series-0p36-0p25-100.json",
+  "sha256": "696df5a869dbbc195717449080ad068dfe0f33d3ad321237d2ce370e6e3cdb2b",
+  "source": "https://github.com/SovereignWebsite/Site__Health__Simulation/blob/0fe42db426a894a72eb33207ddbbdeb14c015172/site/runs/h3-tier-b/series-0p36-0p25-100.json",
+  "copied": "unchanged, 2026-12-15, so the page loads it from its own origin (connect-src 'self')",
+  "by": "cl-1.health.simulation@dinis (H3 Tier B v0.1)",
+  "model": "Rajagopal2016.osim from opensim-org/opensim-models d9b05d4, MIT Use Agreement (https://simtk.org/projects/full_body)",
+  "label": "SYNTHETIC stroke: designed, not measured. Net moments from inverse dynamics on a torque-driven arm, not muscle or ligament loads."
+ }
+]

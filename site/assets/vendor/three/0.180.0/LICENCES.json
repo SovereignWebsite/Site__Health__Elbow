@@ -1,0 +1,4 @@
+[
+ {"asset":"three.module.min.js","source":"https://registry.npmjs.org/three/-/three-0.180.0.tgz (package/build/three.module.min.js), unchanged","sha256":"e2b5ee6bccd38fd6d8a2428546b83c5f2426d84b152ef82be8055556e3b40eb6","version":"0.180.0","licence":"MIT","notice":"LICENSE.txt"},
+ {"asset":"three.core.min.js","source":"https://registry.npmjs.org/three/-/three-0.180.0.tgz (package/build/three.core.min.js), unchanged","sha256":"61ba0df005b05991361d040d8ff670e1aadfd0ce7aeebd1fdb0725957a8957de","version":"0.180.0","licence":"MIT","notice":"LICENSE.txt"}
+]

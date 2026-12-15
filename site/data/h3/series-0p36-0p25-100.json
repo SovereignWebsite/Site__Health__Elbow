@@ -1,0 +1,1003 @@
+{
+ "label": "SYNTHETIC stroke: designed, not measured. Net moments from inverse dynamics on a torque-driven arm, not muscle or ligament loads.",
+ "source": "Site__Health__Simulation sim/h3-tier-b/series.py from site/runs/h3-tier-b/results.json (H3 Tier B v0.1 (synthetic stroke)); model Rajagopal2016.osim from opensim-org/opensim-models d9b05d4 (MIT Use Agreement, https://simtk.org/projects/full_body)",
+ "units": {
+  "t": "s",
+  "angles": "deg",
+  "elbow_varus_Nm": "N m, varus positive, valgus negative"
+ },
+ "racket_mass_kg": 0.36,
+ "racket_com_m": 0.25,
+ "elbow_flex_start_deg": 100.0,
+ "profile": "q = q0 + d (3x^2 - x^3)/2, x = t/T: zero speed at maximum external rotation, peak speed at impact",
+ "series": {
+  "baseline": {
+   "duration_s": 0.09632125246349807,
+   "external_rotation_deg": 90,
+   "samples": [
+    {
+     "t": 0.0,
+     "elbow_flex_r": 100.0,
+     "pro_sup_r": 0.0,
+     "wrist_flex_r": -30.0,
+     "arm_rot_r": -90.0,
+     "elbow_varus_Nm": 61.3024
+    },
+    {
+     "t": 0.001605,
+     "elbow_flex_r": 99.9669,
+     "pro_sup_r": 0.0249,
+     "wrist_flex_r": -29.9834,
+     "arm_rot_r": -89.9586,
+     "elbow_varus_Nm": 60.2856
+    },
+    {
+     "t": 0.003211,
+     "elbow_flex_r": 99.8681,
+     "pro_sup_r": 0.0989,
+     "wrist_flex_r": -29.9341,
+     "arm_rot_r": -89.8352,
+     "elbow_varus_Nm": 59.3037
+    },
+    {
+     "t": 0.004816,
+     "elbow_flex_r": 99.705,
+     "pro_sup_r": 0.2213,
+     "wrist_flex_r": -29.8525,
+     "arm_rot_r": -89.6312,
+     "elbow_varus_Nm": 58.3523
+    },
+    {
+     "t": 0.006421,
+     "elbow_flex_r": 99.4785,
+     "pro_sup_r": 0.3911,
+     "wrist_flex_r": -29.7393,
+     "arm_rot_r": -89.3481,
+     "elbow_varus_Nm": 57.4254
+    },
+    {
+     "t": 0.008027,
+     "elbow_flex_r": 99.1898,
+     "pro_sup_r": 0.6076,
+     "wrist_flex_r": -29.5949,
+     "arm_rot_r": -88.9873,
+     "elbow_varus_Nm": 56.5162
+    },
+    {
+     "t": 0.009632,
+     "elbow_flex_r": 98.84,
+     "pro_sup_r": 0.87,
+     "wrist_flex_r": -29.42,
+     "arm_rot_r": -88.55,
+     "elbow_varus_Nm": 55.6168
+    },
+    {
+     "t": 0.011237,
+     "elbow_flex_r": 98.4302,
+     "pro_sup_r": 1.1774,
+     "wrist_flex_r": -29.2151,
+     "arm_rot_r": -88.0377,
+     "elbow_varus_Nm": 54.7187
+    },
+    {
+     "t": 0.012843,
+     "elbow_flex_r": 97.9615,
+     "pro_sup_r": 1.5289,
+     "wrist_flex_r": -28.9807,
+     "arm_rot_r": -87.4519,
+     "elbow_varus_Nm": 53.8127
+    },
+    {
+     "t": 0.014448,
+     "elbow_flex_r": 97.435,
+     "pro_sup_r": 1.9238,
+     "wrist_flex_r": -28.7175,
+     "arm_rot_r": -86.7938,
+     "elbow_varus_Nm": 52.8894
+    },
+    {
+     "t": 0.016054,
+     "elbow_flex_r": 96.8519,
+     "pro_sup_r": 2.3611,
+     "wrist_flex_r": -28.4259,
+     "arm_rot_r": -86.0648,
+     "elbow_varus_Nm": 51.9388
+    },
+    {
+     "t": 0.017659,
+     "elbow_flex_r": 96.2131,
+     "pro_sup_r": 2.8401,
+     "wrist_flex_r": -28.1066,
+     "arm_rot_r": -85.2664,
+     "elbow_varus_Nm": 50.951
+    },
+    {
+     "t": 0.019264,
+     "elbow_flex_r": 95.52,
+     "pro_sup_r": 3.36,
+     "wrist_flex_r": -27.76,
+     "arm_rot_r": -84.4,
+     "elbow_varus_Nm": 49.9159
+    },
+    {
+     "t": 0.02087,
+     "elbow_flex_r": 94.7735,
+     "pro_sup_r": 3.9199,
+     "wrist_flex_r": -27.3868,
+     "arm_rot_r": -83.4669,
+     "elbow_varus_Nm": 48.8236
+    },
+    {
+     "t": 0.022475,
+     "elbow_flex_r": 93.9748,
+     "pro_sup_r": 4.5189,
+     "wrist_flex_r": -26.9874,
+     "arm_rot_r": -82.4685,
+     "elbow_varus_Nm": 47.6644
+    },
+    {
+     "t": 0.02408,
+     "elbow_flex_r": 93.125,
+     "pro_sup_r": 5.1562,
+     "wrist_flex_r": -26.5625,
+     "arm_rot_r": -81.4062,
+     "elbow_varus_Nm": 46.4286
+    },
+    {
+     "t": 0.025686,
+     "elbow_flex_r": 92.2252,
+     "pro_sup_r": 5.8311,
+     "wrist_flex_r": -26.1126,
+     "arm_rot_r": -80.2815,
+     "elbow_varus_Nm": 45.1073
+    },
+    {
+     "t": 0.027291,
+     "elbow_flex_r": 91.2765,
+     "pro_sup_r": 6.5426,
+     "wrist_flex_r": -25.6382,
+     "arm_rot_r": -79.0956,
+     "elbow_varus_Nm": 43.6917
+    },
+    {
+     "t": 0.028896,
+     "elbow_flex_r": 90.28,
+     "pro_sup_r": 7.29,
+     "wrist_flex_r": -25.14,
+     "arm_rot_r": -77.85,
+     "elbow_varus_Nm": 42.1736
+    },
+    {
+     "t": 0.030502,
+     "elbow_flex_r": 89.2369,
+     "pro_sup_r": 8.0724,
+     "wrist_flex_r": -24.6184,
+     "arm_rot_r": -76.5461,
+     "elbow_varus_Nm": 40.5453
+    },
+    {
+     "t": 0.032107,
+     "elbow_flex_r": 88.1481,
+     "pro_sup_r": 8.8889,
+     "wrist_flex_r": -24.0741,
+     "arm_rot_r": -75.1852,
+     "elbow_varus_Nm": 38.7998
+    },
+    {
+     "t": 0.033712,
+     "elbow_flex_r": 87.015,
+     "pro_sup_r": 9.7387,
+     "wrist_flex_r": -23.5075,
+     "arm_rot_r": -73.7688,
+     "elbow_varus_Nm": 36.9305
+    },
+    {
+     "t": 0.035318,
+     "elbow_flex_r": 85.8385,
+     "pro_sup_r": 10.6211,
+     "wrist_flex_r": -22.9193,
+     "arm_rot_r": -72.2981,
+     "elbow_varus_Nm": 34.9317
+    },
+    {
+     "t": 0.036923,
+     "elbow_flex_r": 84.6198,
+     "pro_sup_r": 11.5351,
+     "wrist_flex_r": -22.3099,
+     "arm_rot_r": -70.7748,
+     "elbow_varus_Nm": 32.798
+    },
+    {
+     "t": 0.038529,
+     "elbow_flex_r": 83.36,
+     "pro_sup_r": 12.48,
+     "wrist_flex_r": -21.68,
+     "arm_rot_r": -69.2,
+     "elbow_varus_Nm": 30.525
+    },
+    {
+     "t": 0.040134,
+     "elbow_flex_r": 82.0602,
+     "pro_sup_r": 13.4549,
+     "wrist_flex_r": -21.0301,
+     "arm_rot_r": -67.5752,
+     "elbow_varus_Nm": 28.1085
+    },
+    {
+     "t": 0.041739,
+     "elbow_flex_r": 80.7215,
+     "pro_sup_r": 14.4589,
+     "wrist_flex_r": -20.3607,
+     "arm_rot_r": -65.9019,
+     "elbow_varus_Nm": 25.5454
+    },
+    {
+     "t": 0.043345,
+     "elbow_flex_r": 79.345,
+     "pro_sup_r": 15.4913,
+     "wrist_flex_r": -19.6725,
+     "arm_rot_r": -64.1813,
+     "elbow_varus_Nm": 22.8328
+    },
+    {
+     "t": 0.04495,
+     "elbow_flex_r": 77.9319,
+     "pro_sup_r": 16.5511,
+     "wrist_flex_r": -18.9659,
+     "arm_rot_r": -62.4148,
+     "elbow_varus_Nm": 19.9686
+    },
+    {
+     "t": 0.046555,
+     "elbow_flex_r": 76.4831,
+     "pro_sup_r": 17.6376,
+     "wrist_flex_r": -18.2416,
+     "arm_rot_r": -60.6039,
+     "elbow_varus_Nm": 16.9512
+    },
+    {
+     "t": 0.048161,
+     "elbow_flex_r": 75.0,
+     "pro_sup_r": 18.75,
+     "wrist_flex_r": -17.5,
+     "arm_rot_r": -58.75,
+     "elbow_varus_Nm": 13.7797
+    },
+    {
+     "t": 0.049766,
+     "elbow_flex_r": 73.4835,
+     "pro_sup_r": 19.8874,
+     "wrist_flex_r": -16.7418,
+     "arm_rot_r": -56.8544,
+     "elbow_varus_Nm": 10.4535
+    },
+    {
+     "t": 0.051371,
+     "elbow_flex_r": 71.9348,
+     "pro_sup_r": 21.0489,
+     "wrist_flex_r": -15.9674,
+     "arm_rot_r": -54.9185,
+     "elbow_varus_Nm": 6.9729
+    },
+    {
+     "t": 0.052977,
+     "elbow_flex_r": 70.355,
+     "pro_sup_r": 22.2338,
+     "wrist_flex_r": -15.1775,
+     "arm_rot_r": -52.9437,
+     "elbow_varus_Nm": 3.3385
+    },
+    {
+     "t": 0.054582,
+     "elbow_flex_r": 68.7452,
+     "pro_sup_r": 23.4411,
+     "wrist_flex_r": -14.3726,
+     "arm_rot_r": -50.9315,
+     "elbow_varus_Nm": -0.4486
+    },
+    {
+     "t": 0.056187,
+     "elbow_flex_r": 67.1065,
+     "pro_sup_r": 24.6701,
+     "wrist_flex_r": -13.5532,
+     "arm_rot_r": -48.8831,
+     "elbow_varus_Nm": -4.3863
+    },
+    {
+     "t": 0.057793,
+     "elbow_flex_r": 65.44,
+     "pro_sup_r": 25.92,
+     "wrist_flex_r": -12.72,
+     "arm_rot_r": -46.8,
+     "elbow_varus_Nm": -8.4724
+    },
+    {
+     "t": 0.059398,
+     "elbow_flex_r": 63.7469,
+     "pro_sup_r": 27.1899,
+     "wrist_flex_r": -11.8734,
+     "arm_rot_r": -44.6836,
+     "elbow_varus_Nm": -12.7037
+    },
+    {
+     "t": 0.061003,
+     "elbow_flex_r": 62.0281,
+     "pro_sup_r": 28.4789,
+     "wrist_flex_r": -11.0141,
+     "arm_rot_r": -42.5352,
+     "elbow_varus_Nm": -17.0763
+    },
+    {
+     "t": 0.062609,
+     "elbow_flex_r": 60.285,
+     "pro_sup_r": 29.7863,
+     "wrist_flex_r": -10.1425,
+     "arm_rot_r": -40.3562,
+     "elbow_varus_Nm": -21.5855
+    },
+    {
+     "t": 0.064214,
+     "elbow_flex_r": 58.5185,
+     "pro_sup_r": 31.1111,
+     "wrist_flex_r": -9.2593,
+     "arm_rot_r": -38.1481,
+     "elbow_varus_Nm": -26.226
+    },
+    {
+     "t": 0.06582,
+     "elbow_flex_r": 56.7298,
+     "pro_sup_r": 32.4526,
+     "wrist_flex_r": -8.3649,
+     "arm_rot_r": -35.9123,
+     "elbow_varus_Nm": -30.9912
+    },
+    {
+     "t": 0.067425,
+     "elbow_flex_r": 54.92,
+     "pro_sup_r": 33.81,
+     "wrist_flex_r": -7.46,
+     "arm_rot_r": -33.65,
+     "elbow_varus_Nm": -35.8738
+    },
+    {
+     "t": 0.06903,
+     "elbow_flex_r": 53.0902,
+     "pro_sup_r": 35.1824,
+     "wrist_flex_r": -6.5451,
+     "arm_rot_r": -31.3627,
+     "elbow_varus_Nm": -40.865
+    },
+    {
+     "t": 0.070636,
+     "elbow_flex_r": 51.2415,
+     "pro_sup_r": 36.5689,
+     "wrist_flex_r": -5.6207,
+     "arm_rot_r": -29.0519,
+     "elbow_varus_Nm": -45.955
+    },
+    {
+     "t": 0.072241,
+     "elbow_flex_r": 49.375,
+     "pro_sup_r": 37.9688,
+     "wrist_flex_r": -4.6875,
+     "arm_rot_r": -26.7188,
+     "elbow_varus_Nm": -51.1327
+    },
+    {
+     "t": 0.073846,
+     "elbow_flex_r": 47.4919,
+     "pro_sup_r": 39.3811,
+     "wrist_flex_r": -3.7459,
+     "arm_rot_r": -24.3648,
+     "elbow_varus_Nm": -56.3856
+    },
+    {
+     "t": 0.075452,
+     "elbow_flex_r": 45.5931,
+     "pro_sup_r": 40.8051,
+     "wrist_flex_r": -2.7966,
+     "arm_rot_r": -21.9914,
+     "elbow_varus_Nm": -61.6996
+    },
+    {
+     "t": 0.077057,
+     "elbow_flex_r": 43.68,
+     "pro_sup_r": 42.24,
+     "wrist_flex_r": -1.84,
+     "arm_rot_r": -19.6,
+     "elbow_varus_Nm": -67.059
+    },
+    {
+     "t": 0.078662,
+     "elbow_flex_r": 41.7535,
+     "pro_sup_r": 43.6849,
+     "wrist_flex_r": -0.8768,
+     "arm_rot_r": -17.1919,
+     "elbow_varus_Nm": -72.4465
+    },
+    {
+     "t": 0.080268,
+     "elbow_flex_r": 39.8148,
+     "pro_sup_r": 45.1389,
+     "wrist_flex_r": 0.0926,
+     "arm_rot_r": -14.7685,
+     "elbow_varus_Nm": -77.8433
+    },
+    {
+     "t": 0.081873,
+     "elbow_flex_r": 37.865,
+     "pro_sup_r": 46.6012,
+     "wrist_flex_r": 1.0675,
+     "arm_rot_r": -12.3313,
+     "elbow_varus_Nm": -83.2287
+    },
+    {
+     "t": 0.083478,
+     "elbow_flex_r": 35.9052,
+     "pro_sup_r": 48.0711,
+     "wrist_flex_r": 2.0474,
+     "arm_rot_r": -9.8815,
+     "elbow_varus_Nm": -88.5805
+    },
+    {
+     "t": 0.085084,
+     "elbow_flex_r": 33.9365,
+     "pro_sup_r": 49.5476,
+     "wrist_flex_r": 3.0318,
+     "arm_rot_r": -7.4206,
+     "elbow_varus_Nm": -93.8746
+    },
+    {
+     "t": 0.086689,
+     "elbow_flex_r": 31.96,
+     "pro_sup_r": 51.03,
+     "wrist_flex_r": 4.02,
+     "arm_rot_r": -4.95,
+     "elbow_varus_Nm": -99.0857
+    },
+    {
+     "t": 0.088294,
+     "elbow_flex_r": 29.9769,
+     "pro_sup_r": 52.5174,
+     "wrist_flex_r": 5.0116,
+     "arm_rot_r": -2.4711,
+     "elbow_varus_Nm": -104.1869
+    },
+    {
+     "t": 0.0899,
+     "elbow_flex_r": 27.9881,
+     "pro_sup_r": 54.0089,
+     "wrist_flex_r": 6.0059,
+     "arm_rot_r": 0.0148,
+     "elbow_varus_Nm": -109.1498
+    },
+    {
+     "t": 0.091505,
+     "elbow_flex_r": 25.995,
+     "pro_sup_r": 55.5038,
+     "wrist_flex_r": 7.0025,
+     "arm_rot_r": 2.5063,
+     "elbow_varus_Nm": -113.9452
+    },
+    {
+     "t": 0.093111,
+     "elbow_flex_r": 23.9985,
+     "pro_sup_r": 57.0011,
+     "wrist_flex_r": 8.0007,
+     "arm_rot_r": 5.0019,
+     "elbow_varus_Nm": -118.5429
+    },
+    {
+     "t": 0.094716,
+     "elbow_flex_r": 21.9998,
+     "pro_sup_r": 58.5001,
+     "wrist_flex_r": 9.0001,
+     "arm_rot_r": 7.5002,
+     "elbow_varus_Nm": -122.9121
+    },
+    {
+     "t": 0.096321,
+     "elbow_flex_r": 20.0,
+     "pro_sup_r": 60.0,
+     "wrist_flex_r": 10.0,
+     "arm_rot_r": 10.0,
+     "elbow_varus_Nm": -127.0216
+    }
+   ]
+  },
+  "reduced_er": {
+   "duration_s": 0.08743455109555935,
+   "external_rotation_deg": 60,
+   "samples": [
+    {
+     "t": 0.0,
+     "elbow_flex_r": 100.0,
+     "pro_sup_r": 0.0,
+     "wrist_flex_r": -30.0,
+     "arm_rot_r": -60.0,
+     "elbow_varus_Nm": 38.9981
+    },
+    {
+     "t": 0.001457,
+     "elbow_flex_r": 99.9669,
+     "pro_sup_r": 0.0249,
+     "wrist_flex_r": -29.9834,
+     "arm_rot_r": -59.971,
+     "elbow_varus_Nm": 38.3257
+    },
+    {
+     "t": 0.002914,
+     "elbow_flex_r": 99.8681,
+     "pro_sup_r": 0.0989,
+     "wrist_flex_r": -29.9341,
+     "arm_rot_r": -59.8846,
+     "elbow_varus_Nm": 37.7038
+    },
+    {
+     "t": 0.004372,
+     "elbow_flex_r": 99.705,
+     "pro_sup_r": 0.2213,
+     "wrist_flex_r": -29.8525,
+     "arm_rot_r": -59.7419,
+     "elbow_varus_Nm": 37.1279
+    },
+    {
+     "t": 0.005829,
+     "elbow_flex_r": 99.4785,
+     "pro_sup_r": 0.3911,
+     "wrist_flex_r": -29.7393,
+     "arm_rot_r": -59.5437,
+     "elbow_varus_Nm": 36.5926
+    },
+    {
+     "t": 0.007286,
+     "elbow_flex_r": 99.1898,
+     "pro_sup_r": 0.6076,
+     "wrist_flex_r": -29.5949,
+     "arm_rot_r": -59.2911,
+     "elbow_varus_Nm": 36.0919
+    },
+    {
+     "t": 0.008743,
+     "elbow_flex_r": 98.84,
+     "pro_sup_r": 0.87,
+     "wrist_flex_r": -29.42,
+     "arm_rot_r": -58.985,
+     "elbow_varus_Nm": 35.619
+    },
+    {
+     "t": 0.010201,
+     "elbow_flex_r": 98.4302,
+     "pro_sup_r": 1.1774,
+     "wrist_flex_r": -29.2151,
+     "arm_rot_r": -58.6264,
+     "elbow_varus_Nm": 35.167
+    },
+    {
+     "t": 0.011658,
+     "elbow_flex_r": 97.9615,
+     "pro_sup_r": 1.5289,
+     "wrist_flex_r": -28.9807,
+     "arm_rot_r": -58.2163,
+     "elbow_varus_Nm": 34.7282
+    },
+    {
+     "t": 0.013115,
+     "elbow_flex_r": 97.435,
+     "pro_sup_r": 1.9238,
+     "wrist_flex_r": -28.7175,
+     "arm_rot_r": -57.7556,
+     "elbow_varus_Nm": 34.2951
+    },
+    {
+     "t": 0.014572,
+     "elbow_flex_r": 96.8519,
+     "pro_sup_r": 2.3611,
+     "wrist_flex_r": -28.4259,
+     "arm_rot_r": -57.2454,
+     "elbow_varus_Nm": 33.8595
+    },
+    {
+     "t": 0.01603,
+     "elbow_flex_r": 96.2131,
+     "pro_sup_r": 2.8401,
+     "wrist_flex_r": -28.1066,
+     "arm_rot_r": -56.6865,
+     "elbow_varus_Nm": 33.4136
+    },
+    {
+     "t": 0.017487,
+     "elbow_flex_r": 95.52,
+     "pro_sup_r": 3.36,
+     "wrist_flex_r": -27.76,
+     "arm_rot_r": -56.08,
+     "elbow_varus_Nm": 32.9492
+    },
+    {
+     "t": 0.018944,
+     "elbow_flex_r": 94.7735,
+     "pro_sup_r": 3.9199,
+     "wrist_flex_r": -27.3868,
+     "arm_rot_r": -55.4268,
+     "elbow_varus_Nm": 32.4583
+    },
+    {
+     "t": 0.020401,
+     "elbow_flex_r": 93.9748,
+     "pro_sup_r": 4.5189,
+     "wrist_flex_r": -26.9874,
+     "arm_rot_r": -54.728,
+     "elbow_varus_Nm": 31.9329
+    },
+    {
+     "t": 0.021859,
+     "elbow_flex_r": 93.125,
+     "pro_sup_r": 5.1562,
+     "wrist_flex_r": -26.5625,
+     "arm_rot_r": -53.9844,
+     "elbow_varus_Nm": 31.3653
+    },
+    {
+     "t": 0.023316,
+     "elbow_flex_r": 92.2252,
+     "pro_sup_r": 5.8311,
+     "wrist_flex_r": -26.1126,
+     "arm_rot_r": -53.197,
+     "elbow_varus_Nm": 30.7478
+    },
+    {
+     "t": 0.024773,
+     "elbow_flex_r": 91.2765,
+     "pro_sup_r": 6.5426,
+     "wrist_flex_r": -25.6382,
+     "arm_rot_r": -52.3669,
+     "elbow_varus_Nm": 30.0731
+    },
+    {
+     "t": 0.02623,
+     "elbow_flex_r": 90.28,
+     "pro_sup_r": 7.29,
+     "wrist_flex_r": -25.14,
+     "arm_rot_r": -51.495,
+     "elbow_varus_Nm": 29.3341
+    },
+    {
+     "t": 0.027688,
+     "elbow_flex_r": 89.2369,
+     "pro_sup_r": 8.0724,
+     "wrist_flex_r": -24.6184,
+     "arm_rot_r": -50.5822,
+     "elbow_varus_Nm": 28.5239
+    },
+    {
+     "t": 0.029145,
+     "elbow_flex_r": 88.1481,
+     "pro_sup_r": 8.8889,
+     "wrist_flex_r": -24.0741,
+     "arm_rot_r": -49.6296,
+     "elbow_varus_Nm": 27.636
+    },
+    {
+     "t": 0.030602,
+     "elbow_flex_r": 87.015,
+     "pro_sup_r": 9.7387,
+     "wrist_flex_r": -23.5075,
+     "arm_rot_r": -48.6381,
+     "elbow_varus_Nm": 26.6642
+    },
+    {
+     "t": 0.032059,
+     "elbow_flex_r": 85.8385,
+     "pro_sup_r": 10.6211,
+     "wrist_flex_r": -22.9193,
+     "arm_rot_r": -47.6087,
+     "elbow_varus_Nm": 25.6026
+    },
+    {
+     "t": 0.033517,
+     "elbow_flex_r": 84.6198,
+     "pro_sup_r": 11.5351,
+     "wrist_flex_r": -22.3099,
+     "arm_rot_r": -46.5423,
+     "elbow_varus_Nm": 24.4456
+    },
+    {
+     "t": 0.034974,
+     "elbow_flex_r": 83.36,
+     "pro_sup_r": 12.48,
+     "wrist_flex_r": -21.68,
+     "arm_rot_r": -45.44,
+     "elbow_varus_Nm": 23.188
+    },
+    {
+     "t": 0.036431,
+     "elbow_flex_r": 82.0602,
+     "pro_sup_r": 13.4549,
+     "wrist_flex_r": -21.0301,
+     "arm_rot_r": -44.3027,
+     "elbow_varus_Nm": 21.8248
+    },
+    {
+     "t": 0.037888,
+     "elbow_flex_r": 80.7215,
+     "pro_sup_r": 14.4589,
+     "wrist_flex_r": -20.3607,
+     "arm_rot_r": -43.1313,
+     "elbow_varus_Nm": 20.3515
+    },
+    {
+     "t": 0.039346,
+     "elbow_flex_r": 79.345,
+     "pro_sup_r": 15.4913,
+     "wrist_flex_r": -19.6725,
+     "arm_rot_r": -41.9269,
+     "elbow_varus_Nm": 18.7638
+    },
+    {
+     "t": 0.040803,
+     "elbow_flex_r": 77.9319,
+     "pro_sup_r": 16.5511,
+     "wrist_flex_r": -18.9659,
+     "arm_rot_r": -40.6904,
+     "elbow_varus_Nm": 17.0577
+    },
+    {
+     "t": 0.04226,
+     "elbow_flex_r": 76.4831,
+     "pro_sup_r": 17.6376,
+     "wrist_flex_r": -18.2416,
+     "arm_rot_r": -39.4228,
+     "elbow_varus_Nm": 15.2298
+    },
+    {
+     "t": 0.043717,
+     "elbow_flex_r": 75.0,
+     "pro_sup_r": 18.75,
+     "wrist_flex_r": -17.5,
+     "arm_rot_r": -38.125,
+     "elbow_varus_Nm": 13.2768
+    },
+    {
+     "t": 0.045175,
+     "elbow_flex_r": 73.4835,
+     "pro_sup_r": 19.8874,
+     "wrist_flex_r": -16.7418,
+     "arm_rot_r": -36.7981,
+     "elbow_varus_Nm": 11.1958
+    },
+    {
+     "t": 0.046632,
+     "elbow_flex_r": 71.9348,
+     "pro_sup_r": 21.0489,
+     "wrist_flex_r": -15.9674,
+     "arm_rot_r": -35.443,
+     "elbow_varus_Nm": 8.9846
+    },
+    {
+     "t": 0.048089,
+     "elbow_flex_r": 70.355,
+     "pro_sup_r": 22.2338,
+     "wrist_flex_r": -15.1775,
+     "arm_rot_r": -34.0606,
+     "elbow_varus_Nm": 6.6411
+    },
+    {
+     "t": 0.049546,
+     "elbow_flex_r": 68.7452,
+     "pro_sup_r": 23.4411,
+     "wrist_flex_r": -14.3726,
+     "arm_rot_r": -32.652,
+     "elbow_varus_Nm": 4.1639
+    },
+    {
+     "t": 0.051003,
+     "elbow_flex_r": 67.1065,
+     "pro_sup_r": 24.6701,
+     "wrist_flex_r": -13.5532,
+     "arm_rot_r": -31.2182,
+     "elbow_varus_Nm": 1.552
+    },
+    {
+     "t": 0.052461,
+     "elbow_flex_r": 65.44,
+     "pro_sup_r": 25.92,
+     "wrist_flex_r": -12.72,
+     "arm_rot_r": -29.76,
+     "elbow_varus_Nm": -1.1947
+    },
+    {
+     "t": 0.053918,
+     "elbow_flex_r": 63.7469,
+     "pro_sup_r": 27.1899,
+     "wrist_flex_r": -11.8734,
+     "arm_rot_r": -28.2785,
+     "elbow_varus_Nm": -4.076
+    },
+    {
+     "t": 0.055375,
+     "elbow_flex_r": 62.0281,
+     "pro_sup_r": 28.4789,
+     "wrist_flex_r": -11.0141,
+     "arm_rot_r": -26.7746,
+     "elbow_varus_Nm": -7.0905
+    },
+    {
+     "t": 0.056832,
+     "elbow_flex_r": 60.285,
+     "pro_sup_r": 29.7863,
+     "wrist_flex_r": -10.1425,
+     "arm_rot_r": -25.2494,
+     "elbow_varus_Nm": -10.2364
+    },
+    {
+     "t": 0.05829,
+     "elbow_flex_r": 58.5185,
+     "pro_sup_r": 31.1111,
+     "wrist_flex_r": -9.2593,
+     "arm_rot_r": -23.7037,
+     "elbow_varus_Nm": -13.5107
+    },
+    {
+     "t": 0.059747,
+     "elbow_flex_r": 56.7298,
+     "pro_sup_r": 32.4526,
+     "wrist_flex_r": -8.3649,
+     "arm_rot_r": -22.1386,
+     "elbow_varus_Nm": -16.9094
+    },
+    {
+     "t": 0.061204,
+     "elbow_flex_r": 54.92,
+     "pro_sup_r": 33.81,
+     "wrist_flex_r": -7.46,
+     "arm_rot_r": -20.555,
+     "elbow_varus_Nm": -20.4274
+    },
+    {
+     "t": 0.062661,
+     "elbow_flex_r": 53.0902,
+     "pro_sup_r": 35.1824,
+     "wrist_flex_r": -6.5451,
+     "arm_rot_r": -18.9539,
+     "elbow_varus_Nm": -24.0586
+    },
+    {
+     "t": 0.064119,
+     "elbow_flex_r": 51.2415,
+     "pro_sup_r": 36.5689,
+     "wrist_flex_r": -5.6207,
+     "arm_rot_r": -17.3363,
+     "elbow_varus_Nm": -27.7954
+    },
+    {
+     "t": 0.065576,
+     "elbow_flex_r": 49.375,
+     "pro_sup_r": 37.9688,
+     "wrist_flex_r": -4.6875,
+     "arm_rot_r": -15.7031,
+     "elbow_varus_Nm": -31.6289
+    },
+    {
+     "t": 0.067033,
+     "elbow_flex_r": 47.4919,
+     "pro_sup_r": 39.3811,
+     "wrist_flex_r": -3.7459,
+     "arm_rot_r": -14.0554,
+     "elbow_varus_Nm": -35.5488
+    },
+    {
+     "t": 0.06849,
+     "elbow_flex_r": 45.5931,
+     "pro_sup_r": 40.8051,
+     "wrist_flex_r": -2.7966,
+     "arm_rot_r": -12.394,
+     "elbow_varus_Nm": -39.5434
+    },
+    {
+     "t": 0.069948,
+     "elbow_flex_r": 43.68,
+     "pro_sup_r": 42.24,
+     "wrist_flex_r": -1.84,
+     "arm_rot_r": -10.72,
+     "elbow_varus_Nm": -43.5994
+    },
+    {
+     "t": 0.071405,
+     "elbow_flex_r": 41.7535,
+     "pro_sup_r": 43.6849,
+     "wrist_flex_r": -0.8768,
+     "arm_rot_r": -9.0343,
+     "elbow_varus_Nm": -47.7022
+    },
+    {
+     "t": 0.072862,
+     "elbow_flex_r": 39.8148,
+     "pro_sup_r": 45.1389,
+     "wrist_flex_r": 0.0926,
+     "arm_rot_r": -7.338,
+     "elbow_varus_Nm": -51.8354
+    },
+    {
+     "t": 0.074319,
+     "elbow_flex_r": 37.865,
+     "pro_sup_r": 46.6012,
+     "wrist_flex_r": 1.0675,
+     "arm_rot_r": -5.6319,
+     "elbow_varus_Nm": -55.9814
+    },
+    {
+     "t": 0.075777,
+     "elbow_flex_r": 35.9052,
+     "pro_sup_r": 48.0711,
+     "wrist_flex_r": 2.0474,
+     "arm_rot_r": -3.917,
+     "elbow_varus_Nm": -60.1209
+    },
+    {
+     "t": 0.077234,
+     "elbow_flex_r": 33.9365,
+     "pro_sup_r": 49.5476,
+     "wrist_flex_r": 3.0318,
+     "arm_rot_r": -2.1944,
+     "elbow_varus_Nm": -64.2336
+    },
+    {
+     "t": 0.078691,
+     "elbow_flex_r": 31.96,
+     "pro_sup_r": 51.03,
+     "wrist_flex_r": 4.02,
+     "arm_rot_r": -0.465,
+     "elbow_varus_Nm": -68.2977
+    },
+    {
+     "t": 0.080148,
+     "elbow_flex_r": 29.9769,
+     "pro_sup_r": 52.5174,
+     "wrist_flex_r": 5.0116,
+     "arm_rot_r": 1.2703,
+     "elbow_varus_Nm": -72.2905
+    },
+    {
+     "t": 0.081606,
+     "elbow_flex_r": 27.9881,
+     "pro_sup_r": 54.0089,
+     "wrist_flex_r": 6.0059,
+     "arm_rot_r": 3.0104,
+     "elbow_varus_Nm": -76.1883
+    },
+    {
+     "t": 0.083063,
+     "elbow_flex_r": 25.995,
+     "pro_sup_r": 55.5038,
+     "wrist_flex_r": 7.0025,
+     "arm_rot_r": 4.7544,
+     "elbow_varus_Nm": -79.9666
+    },
+    {
+     "t": 0.08452,
+     "elbow_flex_r": 23.9985,
+     "pro_sup_r": 57.0011,
+     "wrist_flex_r": 8.0007,
+     "arm_rot_r": 6.5013,
+     "elbow_varus_Nm": -83.6006
+    },
+    {
+     "t": 0.085977,
+     "elbow_flex_r": 21.9998,
+     "pro_sup_r": 58.5001,
+     "wrist_flex_r": 9.0001,
+     "arm_rot_r": 8.2502,
+     "elbow_varus_Nm": -87.0651
+    },
+    {
+     "t": 0.087435,
+     "elbow_flex_r": 20.0,
+     "pro_sup_r": 60.0,
+     "wrist_flex_r": 10.0,
+     "arm_rot_r": 10.0,
+     "elbow_varus_Nm": -90.335
+    }
+   ]
+  }
+ }
+}

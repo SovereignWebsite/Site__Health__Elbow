@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elbow viewer: Elbow</title>
+<meta name="description" content="The elbow and forearm in 3D: bend and turn them through their published ranges, with the bones named. One adult reference anatomy; information, not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elbow">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://elbow.health.sovereignweb.site/viewer/">
+<meta property="og:title" content="Elbow viewer: Elbow">
+<meta property="og:description" content="The elbow and forearm in 3D: bend and turn them through their published ranges, with the bones named. One adult reference anatomy; information, not medical advice.">
+<meta property="og:image" content="https://elbow.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elbow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Elbow viewer: Elbow">
+<meta name="twitter:description" content="The elbow and forearm in 3D: bend and turn them through their published ranges, with the bones named. One adult reference anatomy; information, not medical advice.">
+<meta name="twitter:image" content="https://elbow.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://elbow.health.sovereignweb.site/viewer/">
+<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="viewer.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<script type="module" src="viewer.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top">
+  <a class="name" href="/">Elbow</a>
+  <nav class="own" aria-label="This site">
+    <a href="/viewer/" aria-current="page">Viewer</a>
+    <a href="/start/">Start here</a>
+  </nav>
+</header>
+<main id="main" class="viewer-main">
+<h1>The elbow in 3D</h1>
+<p>The right humerus, radius and ulna of one adult reference anatomy. Bend the elbow, turn the forearm, and click or tap a bone to name it. Drag to turn the view; scroll or pinch to zoom.</p>
+<div class="stage-wrap">
+  <canvas id="stage" class="stage" aria-label="3D view of the right elbow: humerus, radius and ulna" role="img"></canvas>
+  <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
+  <p id="status" class="status" aria-live="polite">Loading the bones.</p>
+</div>
+<div class="views" role="group" aria-label="Views">
+  <button type="button" data-view="front">Front</button>
+  <button type="button" data-view="side">Side (lateral)</button>
+  <button type="button" data-view="medial">Medial</button>
+  <button type="button" data-view="along">Along the forearm</button>
+  <button type="button" data-view="close">Close up</button>
+</div>
+<div class="controls">
+  <div class="control">
+    <label for="flex">Elbow flexion (elbow_flex)</label> <output id="flex-out" for="flex">0</output>
+    <input id="flex" type="range" min="0" max="130" step="1" value="0" aria-describedby="flex-band">
+    <div class="band" aria-hidden="true"><span class="band-fill" data-from="30" data-to="130" data-min="0" data-max="130"></span></div>
+    <p id="flex-band" class="hint">0 is straight, 130 fully bent (the range of the Holzbaur 2005 model). The shaded band, 30 to 130, is the range most everyday tasks need (Morrey, Askew and Chao 1981).</p>
+  </div>
+  <div class="control">
+    <label for="ps">Forearm rotation (pro_sup)</label> <output id="ps-out" for="ps">0</output>
+    <input id="ps" type="range" min="-90" max="90" step="1" value="-85" aria-describedby="ps-band">
+    <div class="band" aria-hidden="true"><span class="band-fill" data-from="-50" data-to="50" data-min="-90" data-max="90"></span></div>
+    <p id="ps-band" class="hint">-90 is palm up or forward (supination), 0 thumb up, +90 palm down or back (pronation), as in the Holzbaur 2005 model. The shaded band, 50 each way, is the everyday range (Morrey, Askew and Chao 1981).</p>
+  </div>
+  <div class="buttons">
+    <button type="button" id="rest">The model as scanned</button>
+    <button type="button" id="h3">Play the Simulation H3 stroke (synthetic)</button>
+  </div>
+  <p id="h3-note" class="hint" aria-live="polite"></p>
+</div>
+<h2>The carrying angle</h2>
+<p>With the elbow straight and the palm forward, the forearm usually angles slightly away from the body: the carrying angle. Published adult values are about 10 to 15 degrees, varying with the study, age and sex (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2492992/">PMC2492992</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3355210/">PMC3355210</a>).</p>
+<p>In this reference anatomy, measured from the bones, it is <strong id="carry">about 1 degree</strong>: the humerus shaft line against the line from the elbow centre to the middle of the wrist, at 0 flexion. We show the model as it is, not adjusted to the published figure. Because the flexion axis is not square to the humerus, the angle changes as the elbow bends: watch the forearm in the front view.</p>
+<h2>How the joint moves here</h2>
+<ul class="plain">
+<li><strong>elbow_flex:</strong> the ulna and radius turn together about one axis through the distal humerus. Its direction is the line through the most medial and most lateral points of the distal humerus (the epicondyles, as in the ISB humerus frame, Wu and others 2005), placed at the centre of a circle fitted to the trochlea and capitulum (radius about 10 mm). The real axis runs through the centres of the trochlea and capitulum, a few degrees away; this is an approximation.</li>
+<li><strong>pro_sup:</strong> the radius turns about the line from the centre of the radial head to the centre of the ulnar head; the ulna stays still.</li>
+<li><strong>Not modelled:</strong> the small sideways play and the slight change of axis through the range, ligaments, cartilage, muscles and contact. The bones can pass through each other at the ends of the range.</li>
+</ul>
+<h2>The Simulation H3 stroke</h2>
+<p>Simulation's H3 runs a <strong>synthetic</strong> padel-style stroke, designed, not measured, on the Rajagopal 2016 model in OpenSim: the elbow straightens from 100 to 20 degrees and the forearm pronates by 60 degrees in under a tenth of a second. Here it plays slowed down 20 times, on these bones. The elbow moments in that run are net moments from inverse dynamics on a torque-driven arm, not muscle or ligament loads. See the run itself: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation/tree/dev/site/runs/h3-tier-b">H3 in Site__Health__Simulation</a> (its site is not live yet).</p>
+<h2>Sources and credits</h2>
+<ul class="plain">
+<li>Bones: BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (release 4.0; right humerus FMA23130, right radius FMA23464, right ulna FMA23467). Converted to metres and placed about the elbow; no other change to the shapes.</li>
+<li>Ranges: Holzbaur, Murray and Delp 2005, <a href="https://doi.org/10.1007/s10439-005-3320-7">A model of the upper extremity</a>, Annals of Biomedical Engineering; Morrey, Askew and Chao 1981, A biomechanical study of normal functional elbow motion, Journal of Bone and Joint Surgery (American) 63(6):872 to 877.</li>
+<li>Frames: Wu and others 2005, <a href="https://doi.org/10.1016/j.jbiomech.2004.05.042">ISB recommendation on joint coordinate systems, part II (shoulder, elbow, wrist and hand)</a>, Journal of Biomechanics.</li>
+<li>Stroke: Site__Health__Simulation, H3 Tier B v0.1, series file at commit 0fe42db (model Rajagopal2016.osim, MIT Use Agreement).</li>
+<li>3D: three.js r180 (MIT).</li>
+</ul>
+<p class="note">One adult reference anatomy, the right arm. Information, not medical advice: for an elbow problem, ask a clinician. No person's data is used or kept: everything runs in your browser.</p>
+<footer>
+<nav class="site-links" aria-label="About this site">
+  <a href="/">Home</a>
+  <a href="/start/">Start here</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Elbow">github.com/SovereignWebsite/Site__Health__Elbow</a>.</footer>
+</main>
+</body>
+</html>
