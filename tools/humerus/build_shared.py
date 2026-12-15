@@ -6,7 +6,7 @@ LICENCES.json records the tool versions, so its bytes (and sha256) change with P
 when the mesh and landmarks do not; v1 was built with the versions it records.
 
 Run: python3 -I tools/humerus/build_shared.py <folder with isa_BP3D_4.0_obj_99.zip> <output folder>
-Needs Python 3, trimesh 4.5.3 and numpy. Reuses tools/elbow/build.py's measurements (same archive check).
+Needs Python 3, trimesh 4.5.3, fast-simplification 0.2.0 (imported through tools/elbow/build.py) and numpy. Reuses tools/elbow/build.py's measurements (same archive check).
 
 Frame (Site__Health__Skeleton's): metres, Y up, +Z anterior, +X the body's left, BodyParts3D's own origin kept
 (absolute coordinates, not centred on any joint), so every site that loads the file places it the same way.

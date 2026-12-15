@@ -1,9 +1,12 @@
 """Build site/assets/models/elbow-right.json: the right humerus, radius and ulna from BodyParts3D 4.0, and the elbow rig.
 
-Run with Python 3 and trimesh 4.5.3 and numpy (python3 -I tools/elbow/build.py <folder>), where <folder> holds
+Run with Python 3, trimesh 4.5.3, fast-simplification 0.2.0 and numpy (python3 -I tools/elbow/build.py <folder>), where <folder> holds
 isa_BP3D_4.0_obj_99.zip (sha256 ac7d9ab0...4793) from https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/.
 The same archive and the same frame as Site__Health__Skeleton (tools/atlas/build.py): metres, Y up, +Z anterior,
-+X the body's left. No simplification: release 4.0 publishes only this reduced set, so these are its full meshes.
++X the body's left. Bones are not simplified (release 4.0 publishes only this reduced set, so these are its full
+meshes); muscle meshes are simplified to MUSCLE_LIMIT triangles with trimesh's quadric decimation, which needs
+fast-simplification 0.2.0 (the version that reproduces the published file byte for byte). tools/humerus/build_shared.py
+imports this file, so it needs the same versions.
 
 The rig is measured from the bones, not taken from a paper:
 - elbow_flex: 0 is where these bones are straight, so it can differ from the Rajagopal model's zero.

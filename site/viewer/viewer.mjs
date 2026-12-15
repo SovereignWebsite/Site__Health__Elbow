@@ -3,6 +3,7 @@
 // and medial epicondyles shown at rest, and straight-line stand-ins for ECRB, FCR and pronator teres that follow the
 // pose. Everything runs in the browser; nothing is stored.
 import * as THREE from '../assets/vendor/three/0.180.0/three.module.min.js';
+import { jointQuaternions, pathLength, clampPose } from './pose.mjs';
 
 const MODEL = '../assets/models/elbow-right.json';
 const H3 = '../data/h3/series-0p36-0p25-100.json';
@@ -82,18 +83,15 @@ function updateMuscles() {
 }
 
 // Lines from each origin (on the humerus), through a via point on the distal radius where the tendon crosses the
-// wrist, to each insertion (on the hand or radius), with their length against the pose as scanned. A geometric stand-in for muscle-tendon length, not a muscle model.
-const wp = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+// wrist, to each insertion (on the hand or radius), with their length against the pose as scanned.
+// A geometric stand-in for muscle-tendon length, not a muscle model.
+const wp = new THREE.Vector3();
 function updateLines() {
   for (const l of lines) {
     const pos = l.line.geometry.attributes.position;
-    let len = 0;
-    l.points.forEach((m, k) => {
-      m.getWorldPosition(wp[k]);
-      pos.setXYZ(k, wp[k].x, wp[k].y, wp[k].z);
-      if (k) len += wp[k].distanceTo(wp[k - 1]);
-    });
+    const pts = l.points.map((m, k) => { m.getWorldPosition(wp); pos.setXYZ(k, wp.x, wp.y, wp.z); return [wp.x, wp.y, wp.z]; });
     pos.needsUpdate = true;
+    const len = pathLength(pts);
     if (l.rest === null) l.rest = len;
     const pct = (len / l.rest - 1) * 100;
     l.out.textContent = `${(len * 1000).toFixed(0)} mm, ${pct >= 0 ? '+' : ''}${pct.toFixed(1)}% against the model as scanned`;
@@ -103,19 +101,17 @@ function updateLines() {
 // The rest pose is the bones as scanned; a pose is applied as a turn away from it.
 export function setPose(p) {
   if (!rig) return;
-  const deg = THREE.MathUtils.degToRad;
+  const ranges = Object.fromEntries(Object.entries(JOINTS).map(([j, id]) => [j, range(id)]));
+  Object.assign(pose, clampPose(pose, p, ranges));
   for (const [j, id] of Object.entries(JOINTS)) {
-    if (!Number.isFinite(p[j])) continue;
-    const [lo, hi] = range(id);
-    pose[j] = Math.max(lo, Math.min(hi, p[j]));
     $(id).value = Math.round(pose[j]);
     $(`${id}-out`).textContent = pose[j].toFixed(0);
   }
-  flexPivot.quaternion.setFromAxisAngle(rig.axes.elbow_flex, deg(pose.elbow_flex - rig.rest.elbow_flex));
-  radiusPivot.quaternion.setFromAxisAngle(rig.axes.pro_sup, deg(pose.pro_sup - rig.rest.pro_sup));
-  const qf = new THREE.Quaternion().setFromAxisAngle(rig.axes.wrist_flex, deg(pose.wrist_flex - rig.rest.wrist_flex));
-  const qd = new THREE.Quaternion().setFromAxisAngle(rig.axes.wrist_dev, deg(pose.wrist_dev - rig.rest.wrist_dev));
-  handPivot.quaternion.copy(qf).multiply(qd); // deviation about the hand's own axis, then flexion
+  // Pure maths in pose.mjs (tested): the wrist turns flexion first, then deviation about the moved axis.
+  const q = jointQuaternions(rig, pose);
+  flexPivot.quaternion.set(...q.elbow);
+  radiusPivot.quaternion.set(...q.radius);
+  handPivot.quaternion.set(...q.hand);
   scene.updateMatrixWorld(true);
   updateLines();
   updateMuscles();
@@ -258,9 +254,8 @@ async function main() {
   } catch { status.textContent = 'The bones did not load. Try reloading the page.'; return; }
   const r = data.rig;
   const radiusOrigin = r.pro_sup.origin, wristOrigin = r.wrist_flex.origin;
-  const v = (a) => new THREE.Vector3(...a).normalize();
   rig = {
-    axes: { elbow_flex: v(r.elbow_flex.axis), pro_sup: v(r.pro_sup.axis), wrist_flex: v(r.wrist_flex.axis), wrist_dev: v(r.wrist_dev.axis) },
+    axes: { elbow_flex: r.elbow_flex.axis, pro_sup: r.pro_sup.axis, wrist_flex: r.wrist_flex.axis, wrist_dev: r.wrist_dev.axis },
     rest: { elbow_flex: r.elbow_flex.rest_deg, pro_sup: r.pro_sup.rest_deg, wrist_flex: r.wrist_flex.rest_deg, wrist_dev: r.wrist_dev.rest_deg },
     wrist: r.landmarks.ulnar_head,
   };
