@@ -7,7 +7,7 @@
 .picked{bottom:.6rem}
 .status{top:.6rem}
 .status:empty{display:none}
-.views,.buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+.views,.buttons,.muscles{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
 .viewer-main button{font:inherit;font-size:.9rem;min-height:44px;padding:.4rem .8rem;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
 .viewer-main button:hover,.viewer-main button:focus-visible{border-color:var(--accent);color:var(--accent)}
 .viewer-main button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent);font-weight:600}
@@ -22,3 +22,7 @@
 .hint{font-size:.9rem;margin:.4rem 0 0}
 .note{font-size:.9rem;border-left:3px solid var(--accent);padding-left:.8rem}
 @media (max-width:40rem){.stage{height:58vh}}
+.swatch{display:inline-block;width:1.4rem;height:4px;vertical-align:middle;border-radius:2px}
+.swatch-ecrb{background:#ff9a3c}.swatch-fcr{background:#7fb3ff}.swatch-pt{background:#b48cff}
+.lines output{font-variant-numeric:tabular-nums;color:var(--fg)}
+.lines output::after{content:none}

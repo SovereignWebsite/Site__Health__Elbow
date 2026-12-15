@@ -1,9 +1,12 @@
 """Build site/assets/models/elbow-right.json: the right humerus, radius and ulna from BodyParts3D 4.0, and the elbow rig.
 
-Run with Python 3 and trimesh 4.5.3 and numpy (python3 -I tools/elbow/build.py <folder>), where <folder> holds
+Run with Python 3, trimesh 4.5.3, fast-simplification 0.2.0 and numpy (python3 -I tools/elbow/build.py <folder>), where <folder> holds
 isa_BP3D_4.0_obj_99.zip (sha256 ac7d9ab0...4793) from https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/.
 The same archive and the same frame as Site__Health__Skeleton (tools/atlas/build.py): metres, Y up, +Z anterior,
-+X the body's left. No simplification: release 4.0 publishes only this reduced set, so these are its full meshes.
++X the body's left. Bones are not simplified (release 4.0 publishes only this reduced set, so these are its full
+meshes); muscle meshes are simplified to MUSCLE_LIMIT triangles with trimesh's quadric decimation, which needs
+fast-simplification 0.2.0 (the version that reproduces the published file byte for byte). tools/humerus/build_shared.py
+imports this file, so it needs the same versions.
 
 The rig is measured from the bones, not taken from a paper:
 - elbow_flex: 0 is where these bones are straight, so it can differ from the Rajagopal model's zero.
@@ -144,8 +147,117 @@ for name, _ in BONES:
     q = np.round((m.vertices - fe_c) * 1e4).astype(int)  # 0.1 mm steps
     out['bones'][name] = dict(meta[name], triangles=len(m.faces), positions=q.ravel().tolist(),
                               indices=m.faces.ravel().tolist(), scale=1e-4)
+# ---- v0.2: the hand, the wrist, and the muscles of the two epicondyles (tennis and golfer's elbow) ----
+HAND = {'scaphoid': 'FJ3383', 'lunate': 'FJ3374', 'triquetral': 'FJ3390', 'pisiform': 'FJ3382', 'trapezium': 'FJ3388',
+        'trapezoid': 'FJ3389', 'capitate': 'FJ3361', 'hamate': 'FJ3367',
+        'metacarpal 1': 'FJ3350', 'metacarpal 2': 'FJ3352', 'metacarpal 3': 'FJ3354', 'metacarpal 4': 'FJ3356', 'metacarpal 5': 'FJ3358',
+        'thumb proximal phalanx': 'FJ3327', 'thumb distal phalanx': 'FJ3198',
+        'index proximal phalanx': 'FJ3322', 'index middle phalanx': 'FJ3303', 'index distal phalanx': 'FJ3193',
+        'middle proximal phalanx': 'FJ3325', 'middle middle phalanx': 'FJ3306', 'middle distal phalanx': 'FJ3196',
+        'ring proximal phalanx': 'FJ3326', 'ring middle phalanx': 'FJ3292', 'ring distal phalanx': 'FJ3197',
+        'little proximal phalanx': 'FJ3323', 'little middle phalanx': 'FJ3304', 'little distal phalanx': 'FJ3194'}
+# Muscles (BodyParts3D element files; two files where the archive splits one muscle). group: lateral or medial.
+MUSCLES = [('ECRB', 'lateral', ['FJ1489']), ('ECRL', 'lateral', ['FJ1490']), ('extensor digitorum', 'lateral', ['FJ1492']),
+           ('ECU', 'lateral', ['FJ1472', 'FJ1517']), ('supinator', 'lateral', ['FJ1505']), ('anconeus', 'lateral', ['FJ1485']),
+           ('pronator teres (humeral head)', 'medial', ['FJ1474']), ('FCR', 'medial', ['FJ1496']), ('palmaris longus', 'medial', ['FJ1502']),
+           ('FDS', 'medial', ['FJ1475', 'FJ1499']), ('FCU (humeral head)', 'medial', ['FJ1473'])]
+MUSCLE_LIMIT = 2000  # triangles per muscle file, for the browser; bones are never simplified
+
+def load(fj, limit=None):
+    path = next(p for p in z.namelist() if p.endswith('/' + fj + '.obj'))
+    raw = z.read(path); head = raw[:900].decode('utf8')
+    mm = trimesh.load(io.BytesIO(raw), file_type='obj', force='mesh', process=True)
+    src_tri = len(mm.faces)
+    if limit and src_tri > limit:
+        mm = mm.simplify_quadric_decimation(face_count=limit)
+    mm.vertices = to_frame(mm.vertices)
+    return mm, dict(id=fj, fma=re.search(r'Concept ID : (FMA\d+)', head)[1],
+                    label=re.search(r'English name : (.*)', head)[1].strip(), source_triangles=src_tri)
+
+hand = {n: load(fj) for n, fj in HAND.items()}
+Cap = hand['capitate'][0].vertices; MC3 = hand['metacarpal 3'][0].vertices
+
+# Wrist centre: the head of the capitate (its proximal 40%), the usual centre of wrist rotation in models.
+cap_len = Cap[:, 1].max() - Cap[:, 1].min()
+wrist_c = Cap[Cap[:, 1] > Cap[:, 1].max() - 0.4 * cap_len].mean(0)
+# Styloids: the most distal point of the radius (radial styloid) and of the ulna (ulnar styloid), along the forearm axis.
+rs = R[(R @ fore_axis).argmax()]; us = U[(U @ fore_axis).argmax()]
+# Hand axis: wrist centre to the head of the third metacarpal (its distal 15%).
+mc3_len = MC3[:, 1].max() - MC3[:, 1].min()
+mc3_head = MC3[MC3[:, 1] < MC3[:, 1].min() + 0.15 * mc3_len].mean(0)
+hand_axis = unit(mc3_head - wrist_c)
+wf_dir = unit(across(rs - us, fore_axis))           # radial (lateral) to ulnar: flexion-extension axis
+wd_dir = unit(np.cross(fore_axis, wf_dir))          # dorsal-palmar: deviation axis
+# Signs, as Rajagopal2016's wrist_flex_r and wrist_dev_r (cl-1.health.simulation, by posing the model, 15 Dec 2026):
+# positive wrist_flex moves the fingers palmwards (towards +Z at rest, palm forward); positive wrist_dev moves them
+# towards the little finger (ulnar deviation; medial, +X, at rest). Checked numerically here, not assumed.
+wf_sign = 1.0 if (rot(wf_dir, 10) @ hand_axis)[2] > hand_axis[2] else -1.0
+wd_sign = 1.0 if (rot(wd_dir, 10) @ hand_axis)[0] > hand_axis[0] else -1.0
+def ang_about(a, b, axis):
+    a, b = across(a, axis), across(b, axis)
+    return float(np.degrees(np.arctan2(np.cross(a, b) @ axis, a @ b)))
+# Rest angles: the turn about each signed axis that takes the forearm axis to the hand axis.
+rest_wf = ang_about(fore_axis, hand_axis, wf_sign * wf_dir)
+rest_wd = ang_about(fore_axis, hand_axis, wd_sign * wd_dir)
+
+muscles = {}
+for name, group, fjs in MUSCLES:
+    parts = [load(fj, MUSCLE_LIMIT) for fj in fjs]
+    V = np.vstack([p[0].vertices for p in parts])
+    # Ends of the muscle-tendon unit as the archive draws it: the centroid of its top 5 mm and of its bottom 5 mm.
+    top = V[V[:, 1] > V[:, 1].max() - 0.005].mean(0); bot = V[V[:, 1] < V[:, 1].min() + 0.005].mean(0)
+    muscles[name] = dict(group=group, parts=parts, origin=top, insertion=bot)
+
+# Which segment each end sits on: the nearest bone surface (humerus, ulna, radius or hand).
+seg_meshes = {'humerus': [mesh['humerus']], 'ulna': [mesh['ulna']], 'radius': [mesh['radius']], 'hand': [h[0] for h in hand.values()]}
+def nearest(p):
+    best = None
+    for seg, ms in seg_meshes.items():
+        d = min(float(np.linalg.norm(mm.vertices - p, axis=1).min()) for mm in ms)
+        if best is None or d < best[1]: best = (seg, d)
+    return best
+LINES = ['ECRB', 'FCR', 'pronator teres (humeral head)']
+# Via points where a tendon is held against the distal radius as it crosses the wrist, as OpenSim muscle paths use:
+# ECRB over the back of the radius (the most dorsal vertex of its distal 20 mm, by Lister's tubercle), FCR over the
+# front (the most palmar vertex of its distal 20 mm). At rest the palm faces forwards, so dorsal is -Z, palmar +Z.
+Rd = R[(R @ fore_axis) > (R @ fore_axis).max() - 0.020]
+VIA = {'ECRB': ('radius', Rd[Rd[:, 2].argmin()], 'most dorsal vertex of the distal 20 mm of the radius (by Lister\'s tubercle)'),
+       'FCR': ('radius', Rd[Rd[:, 2].argmax()], 'most palmar vertex of the distal 20 mm of the radius')}
+lines = {}
+for n in LINES:
+    # Origin: the epicondyle landmark (common extensor origin laterally, common flexor-pronator origin medially); the
+    # meshes' own top ends run 14 to 24 mm up the supracondylar ridges, so they are not used for the origin.
+    o = el if muscles[n]['group'] == 'lateral' else em
+    i = muscles[n]['insertion']
+    (so, do), (si, di) = nearest(o), nearest(i)
+    lines[n] = dict(origin=r6(o - fe_c), origin_segment=so, origin_gap_mm=round(do * 1000, 1),
+                    insertion=r6(i - fe_c), insertion_segment=si, insertion_gap_mm=round(di * 1000, 1),
+                    **({'via': r6(VIA[n][1] - fe_c), 'via_segment': VIA[n][0], 'via_method': VIA[n][2]} if n in VIA else {}),
+                    method='straight lines from the epicondyle landmark (common origin), through the via point if any, to the centroid of the '
+                           'bottom 5 mm of the BodyParts3D muscle mesh (insertion); a geometric stand-in for the muscle-tendon length, not a muscle model')
+
+out['rig']['wrist_flex'] = dict(axis=r6(wf_sign * wf_dir), origin=r6(wrist_c - fe_c), rest_deg=round(rest_wf, 1), moves=['hand'],
+    convention='positive flexion (palm side), negative extension, as Rajagopal2016 wrist_flex_r',
+    method='axis across the forearm through the radial and ulnar styloid tips; centre at the head of the capitate')
+out['rig']['wrist_dev'] = dict(axis=r6(wd_sign * wd_dir), origin=r6(wrist_c - fe_c), rest_deg=round(rest_wd, 1), moves=['hand'],
+    convention='positive ulnar deviation (towards the little finger), negative radial, as Rajagopal2016 wrist_dev_r',
+    method='axis square to the forearm and the flexion axis, through the head of the capitate')
+out['rig']['landmarks'].update(radial_styloid=r6(rs - fe_c), ulnar_styloid=r6(us - fe_c), wrist_centre=r6(wrist_c - fe_c),
+                               third_metacarpal_head=r6(mc3_head - fe_c))
+out['rig']['lines'] = lines
+out['hand'] = {n: dict(m_[1], triangles=len(m_[0].faces), positions=np.round((m_[0].vertices - fe_c) * 1e4).astype(int).ravel().tolist(),
+                       indices=m_[0].faces.ravel().tolist(), scale=1e-4) for n, m_ in hand.items()}
+out['muscles'] = {}
+for n, mu in muscles.items():
+    out['muscles'][n] = dict(group=mu['group'], parts=[dict(p[1], triangles=len(p[0].faces),
+        positions=np.round((p[0].vertices - fe_c) * 1e4).astype(int).ravel().tolist(), indices=p[0].faces.ravel().tolist(), scale=1e-4)
+        for p in mu['parts']])
+out['about'] += (' Hand: carpals, metacarpals and finger bones, one rigid segment on the radius. Muscles: static, at the '
+                 'rest pose as the archive draws them, simplified to at most %d triangles per file.' % MUSCLE_LIMIT)
+
 if __name__ == '__main__':  # tools/humerus/build_shared.py imports the measurements without writing
     dest = Path(__file__).resolve().parents[2] / 'site/assets/models/elbow-right.json'
     dest.write_text(json.dumps(out, separators=(',', ':')) + '\n')
     print(json.dumps(out['rig'], indent=1))
     print({n: out['bones'][n]['triangles'] for n in out['bones']}, dest.stat().st_size, 'bytes')
+    print('hand', sum(h['triangles'] for h in out['hand'].values()), 'muscles', {n: sum(p['triangles'] for p in m['parts']) for n, m in out['muscles'].items()})
