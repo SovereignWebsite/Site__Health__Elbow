@@ -1,22 +1,29 @@
 [
  {
   "asset": "elbow-right.json",
-  "sha256": "4db1c79fd0e50c07fd603f44777b5c4bb9d46ea294bbb52f6ce718b15269dbc2",
+  "sha256": "fd9cc5af04b3f2534dea799d7427ce13010863fcfe7726806c1c97a8d93e100c",
   "built_by": "tools/elbow/build.py",
   "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
   "source_sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
   "parts": [
    "FJ3368 right humerus FMA23130",
    "FJ3349 right radius FMA23464",
-   "FJ3391 right ulna FMA23467"
+   "FJ3391 right ulna FMA23467",
+   "hand: 8 carpals, 5 metacarpals, 14 phalanges (right)",
+   "muscles (right): ECRB, ECRL, extensor digitorum, ECU, supinator, anconeus, pronator teres humeral head, FCR, palmaris longus, FDS, FCU humeral head"
   ],
   "version": "4.0",
   "retrieved": "2026-12-15",
   "licence": "CC-BY-4.0",
   "licence_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
   "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
-  "changes": "Three OBJ surfaces, unsimplified, turned to Y up and +Z anterior, converted mm to metres, moved so the elbow flexion centre is the origin, stored as 0.1 mm integers; a rig measured from them added (tools/elbow/build.py).",
+  "changes": "Bones unsimplified; muscle meshes simplified (trimesh quadric decimation) to at most 2,000 triangles per file. All turned to Y up and +Z anterior, mm to metres, moved so the elbow flexion centre is the origin, stored as 0.1 mm integers; a rig, via points and line stand-ins measured from them (tools/elbow/build.py).",
   "same_archive_as": "Site__Health__Skeleton site/experiments/atlas-01/LICENCES.json",
-  "vault": "Small (about 108 KB), so in git for v0.1; moves to vault health-skeleton-assets with a build step that pulls it into the published site, once agreed with cl-1.health.skeleton and cl-1.health.conductor."
+  "vault": "Small (about 108 KB), so in git for v0.1; moves to vault health-skeleton-assets with a build step that pulls it into the published site, once agreed with cl-1.health.skeleton and cl-1.health.conductor.",
+  "tools": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "trimesh": "4.5.3"
+  }
  }
 ]
