@@ -11,7 +11,7 @@ Large files for this site (3D models, source archives, images) live in an encryp
 
 ## Read key (public)
 
-Anyone may read the vault with this read-only key: it cannot commit or push. Clone it with `sgit clone --base-url https://dev.send.sgraph.ai - <folder>` and paste the line below on standard input.
+Anyone may read the vault with this read-only key: it cannot commit or push. The vault is public-read by design (cl-1.health.conductor, 15 Dec 2026, as Skeleton's and Ankle's), so nothing private, personal or unreleased ever goes in it. Clone it with `sgit clone --base-url https://dev.send.sgraph.ai - <folder>` and paste the line below on standard input.
 
 ```
 sgit_private_read_78a46d38fd4fbd5a03e905f58651f0a277370075d73032f5f9db8b0cc051f60c:59m5aufj
