@@ -22,11 +22,13 @@
 <meta name="twitter:description" content="Tennis elbow and padel elbow in 3D: the tendon origins at the elbow, the muscles that start there, and what bends and turns them in a stroke, on one adult reference anatomy. Information, not medical advice.">
 <meta name="twitter:image" content="https://elbow.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://elbow.health.sovereignweb.site/viewer/">
-<link rel="stylesheet" href="../page.css">
+<link rel="stylesheet" href="/page.css">
 <link rel="stylesheet" href="viewer.css">
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
 <script type="module" src="viewer.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,12 +57,8 @@
     <a href="/start/">Start here</a>
   </nav>
 </header>
-<main id="main" class="viewer-main">
-<h1>The elbow in 3D</h1>
-<p>This page is about the two tendon origins at the elbow that racket sports load most: the lateral one of tennis elbow and the medial one of golfer's elbow, with what bends and turns them in a stroke. It shows one reference anatomy; it cannot tell you what is wrong with your elbow.</p>
-<p>The right humerus, radius, ulna and hand of one adult reference anatomy. Bend the elbow and wrist, turn the forearm, show the muscles, and click or tap a bone or muscle to name it. Drag to turn the view; scroll or pinch to zoom.</p>
-<div class="stage-wrap">
-  <canvas id="stage" class="stage" aria-label="3D view of the right elbow: humerus, radius and ulna" role="img"></canvas>
+<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Elbow · Right side</div><h1>Follow the <em>forearm.</em></h1><p>Turn the forearm, bend the wrist and switch between muscle groups. Explore how the elbow moves during a simulated racket stroke.</p><div class="rail"><a class="go" href="#movement">Move the elbow</a><a href="https://sovereignwebsite.github.io/Site__Health__Platform/">Build your own</a></div><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><div><div class="stage-wrap">
+  <canvas id="stage" class="stage" aria-label="3D view of the right elbow, forearm and hand: humerus, radius, ulna and hand bones, with the forearm muscles when shown" role="img"></canvas>
   <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
   <p id="status" class="status" aria-live="polite">Loading the bones.</p>
 </div>
@@ -70,7 +68,10 @@
   <button type="button" data-view="medial">Medial</button>
   <button type="button" data-view="along">Along the forearm</button>
   <button type="button" data-view="close">Close up</button>
-</div>
+</div></div></div><h2 id="movement">Field notes</h2>
+<p>This page is about the two tendon origins at the elbow that racket sports load most: the lateral one of tennis elbow and the medial one of golfer's elbow, with what bends and turns them in a stroke. It shows one reference anatomy; it cannot tell you what is wrong with your elbow.</p>
+<p>The right humerus, radius, ulna and hand of one adult reference anatomy. Bend the elbow and wrist, turn the forearm, show the muscles, and click or tap a bone or muscle to name it. Drag to turn the view; scroll or pinch to zoom.</p>
+
 <div class="controls">
   <div class="control">
     <label for="flex">Elbow flexion (elbow_flex)</label> <output id="flex-out" for="flex">0</output>
@@ -121,7 +122,7 @@
 <p>One examination, Mill's test, puts the elbow straight, the forearm pronated and the wrist flexed, "hereby stretching the extensors" (Ma and Wang 2020). Press <em>The ECRB stretch position</em> to see it. In this model's line stand-in, wrist flexion lengthens the ECRB line most, turning the forearm adds a little, and the elbow's bend changes it little: a straight line cannot show everything a real tendon does.</p>
 <h2>Golfer's elbow: the medial side</h2>
 <p>Medial epicondylitis is "a tendinopathy involving the common flexor-pronator origin at the medial epicondyle", and is "significantly less common than lateral epicondylitis, accounting for approximately 10% to 20% of all epicondylitis cases" (StatPearls, Medial Epicondylitis, 2026). Earlier accounts named the pronator teres and flexor carpi radialis as the main structures; the current chapter says "newer evidence indicates that most components of the common flexor origin may be affected". Press <em>Medial muscles</em> and the medial view to see the group.</p>
-<h2>In a racket stroke</h2>
+<h2>Padel elbow and tennis elbow</h2><p>Play Simulation's synthetic padel-style stroke to see the elbow straighten and the forearm turn, then press <em>The model as scanned</em> and compare the lateral and medial muscles. The animation describes movement only. It cannot identify the cause of pain.</p>
 <p><strong>Tennis backhand.</strong> Blackwell and Cole (1994) compared 8 expert and 8 novice players. Experts struck the ball with the wrist extended by about 23 degrees and still extending; novices struck it with the wrist flexed by about 13 degrees and still flexing, and "eccentrically contracted their wrist extensor muscles throughout the stroke". The authors linked this to the greater share of tennis elbow among novices. It is one small study. Try it on the wrist slider: extension shortens the ECRB line, flexion lengthens it.</p>
 <p><strong>Padel.</strong> A systematic review of 8 studies with 2,022 players found the elbow "the most common anatomical site of injury, followed by the knee, shoulder and lower back" (Dahmen and others 2023); the authors note how little research there is. In a survey of 800 Italian padel players, the elbow was the most affected area of the upper limb, "the majority epicondylitis" (Tagliafico and others 2023). A 2024 review says lateral elbow tendinopathy in padel "typically involves the extensor carpi radialis brevis (ECRB) tendon due to microtrauma from repetitive backhand strokes, particularly with the one-handed technique" (Cocco and others 2024).</p>
 <p class="note">Information, not medical advice. This page does not diagnose anything and says nothing about treatment. For a painful elbow, ask a clinician.</p>
@@ -133,7 +134,7 @@
 <li><strong>Not modelled:</strong> the small sideways play and the slight change of axis through the range, ligaments, cartilage, muscles and contact. The bones can pass through each other at the ends of the range.</li>
 </ul>
 <h2>The Simulation H3 stroke</h2>
-<p>Simulation's H3 runs a <strong>synthetic</strong> padel-style stroke, designed, not measured, on the Rajagopal 2016 model in OpenSim: the elbow straightens from 100 to 20 degrees in under a tenth of a second while the forearm turns 60 degrees, from full supination (palm forward) to 30 degrees short of thumb up; it never pronates. Here it plays slowed down 20 times, on these bones. In that model forearm rotation runs from 0 (full supination) to 90 (thumb up), so this page shows its values minus 90. The elbow moments in that run are net moments from inverse dynamics on a torque-driven arm, not muscle or ligament loads. See the run itself: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation/tree/dev/site/runs/h3-tier-b">H3 in Site__Health__Simulation</a> (its site is not live yet).</p>
+<p>Simulation's H3 runs a <strong>synthetic</strong> padel-style stroke, designed, not measured, on the Rajagopal 2016 model in OpenSim: the elbow straightens from 100 to 20 degrees in under a tenth of a second while the forearm turns 60 degrees, from full supination (palm forward) to 30 degrees short of thumb up; it never pronates. Here it plays slowed down 20 times, on these bones. In that model forearm rotation runs from 0 (full supination) to 90 (thumb up), so this page shows its values minus 90. The elbow moments in that run are net moments from inverse dynamics on a torque-driven arm, not muscle or ligament loads. See the run itself: <a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">H3 on Simulation</a> (source: <a href="https://github.com/SovereignWebsite/Site__Health__Simulation/tree/dev/site/runs/h3-tier-b">Site__Health__Simulation</a>).</p>
 <h2>Sources and credits</h2>
 <ul class="plain">
 <li>Bones and muscles: BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (release 4.0; right humerus FMA23130, right radius FMA23464, right ulna FMA23467, the hand's 27 bones and 11 forearm muscles). Converted to metres and placed about the elbow; the bones are not simplified, the muscles are simplified for the browser (each part's BodyParts3D id and triangle counts are in <a href="/assets/models/LICENCES.json">LICENCES.json</a>).</li>
@@ -149,7 +150,7 @@
 <li>3D: three.js r180 (MIT).</li>
 </ul>
 <p class="note">One adult reference anatomy, the right arm. Information, not medical advice: for an elbow problem, ask a clinician. No person's data is used or kept: everything runs in your browser.</p>
-<footer>
+<p><a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">Explore the padel-style stroke in Simulation</a></p><footer>
 <nav class="site-links" aria-label="About this site">
   <a href="/">Home</a>
   <a href="/start/">Start here</a>
