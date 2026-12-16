@@ -39,3 +39,22 @@ Thank you for PR #3 "Compare H3 arm strokes side by side with synchronised phase
 5. **Signs.** Show "varus + / valgus −"; arm_rot_r negative is external rotation; the shoulder moments are about the model's coordinate axes, not anatomical ones. Numbers only from the series files or results.json.
 6. **Site frame.** Copy the head and frame of `/viewer/`: the family bar markup, skip link, guide header, "Information, not medical advice" line, policy footer, and the visit counting (config.js and sg-obs.js, the CSP line, and the page added to `counted` in tests/obs.test.mjs).
 7. Keep "Shoulder orientation is approximate" until point 1 is done.
+
+## Note-EL-4, 16 Dec 2026 ~19:30Z: what to build next, Elbow v0.3 (the backhand on the wrist)
+
+Brief for the next Elbow PR. Start from the latest `dev` (live v0.1.13: the design from PR #2, visit counting, family files 7c73a03). Read first: the plan in Site__Agent__Health `site/factory/dinis-cruz/cl-1/health.elbow/plan.md` ("How the page is built" and "v0.3"), and Simulation's display rules (Site__Agent__Health `site/factory/dinis-cruz/cl-8/health.simulation/tier-b-display.md`, a910b16), which apply here in the same spirit. Simulation's runs are now on its `dev`.
+
+**Data (copy unchanged into `site/data/h3/`, each with its sha256 and source commit in `site/data/h3/LICENCES.json`, as the v0.1 series):**
+- H3 v0.2b, Site__Health__Simulation 6db7762, `site/runs/h3-v0.2b/`: `series-noball-T100ms.json` (sha256 d5777951...093c510) and `series-noball-T150ms.json` (99f07a77...85bb): a synthetic one-handed backhand with no ball; all columns may be used. `series-baseline-T100ms.json` (eade3ee6...1882) and `-T150ms.json` (ef97c0d0...f772): use ONLY t, t_impact, ball_contact and the angle columns. **Never** use wrist_flex_moment_Nm, elbow_flex_moment_Nm, elbow_varus_Nm or ball_force_N from the baseline files: v0.2b is inconclusive and those contact values are artefacts of the method.
+- H3 v0.2c, Site__Health__Simulation a60c94f, `site/runs/h3-v0.2c/`: `series-contact-T100ms.json` (0fe6cb3e...4eb0) and `-T150ms.json` (ea81d88a...91ef): what happens at contact when the racket can give way. **Show the direction only, never the sizes**: "the ball forces the wrist into flexion, stretching the wrist extensors (ECRB)". Do not print d_* degrees, deg/s, head_speed or elbow_varus_Nm from these files: Simulation says the sizes are upper bounds for this model (the racket slows far too much), not estimates of real play.
+
+**Build:**
+1. A replay of the backhand on the existing viewer (both durations, 100 and 150 ms): map elbow_flex = elbow_flex_r; pro_sup = pro_sup_r − 90 (the rig is Holzbaur, 0 neutral; see Note-EL-3); wrist_flex = wrist_flex_r; wrist_dev = wrist_dev_r. Through `jointQuaternions` in viewer/pose.mjs only.
+2. A small chart under the viewer, drawn with DOM elements or an SVG file (no inline style or script, no chart library): the no-ball net wrist moment and elbow varus/valgus moment against time, from the **no-ball** files only, ball contact marked as a shaded band, a cursor following the replay. Units and "varus + / valgus −" on the axis.
+3. At contact, a direction marker on the wrist (an arrow towards flexion) with the sentence above and a link to https://simulation.health.sovereignweb.site/runs/h3-v0.2c/. No numbers from v0.2c.
+4. The ECRB line length readout already follows the pose: show its value at the start of contact on the no-ball path, computed by pose.mjs, never typed.
+5. Labels, visible near the numbers: "Synthetic stroke designed by Simulation, not measured. Net joint moments from a torque-driven model, not muscle or tissue loads." Rajagopal's forearm stops at neutral (no pronation). Use Simulation's words for the stroke ("synthetic backhand"); no claim that anything causes, prevents or predicts tennis elbow; no advice.
+6. Tests: one sample's pose from the file equals the page's pose; the chart reads only no-ball columns; every data file's sha256 matches LICENCES.json; no forbidden column name (the four above, d_*, head_speed) is read by the page script; the labels are present.
+7. Keep the site frame on any new page (Note-EL-3 point 6) and the visit counting.
+
+**Not in v0.3:** muscle forces, grip force, the left arm, Tier B (that is PR #3's page), any person's data.
