@@ -1,0 +1,30 @@
+// The family bar is the family's: no site stylesheet restyles .health-sites or generates bar text
+// (the hub's F1 and F2, Site__Health ec035ce; review of ChatGPT PR #2, 16 Dec 2026).
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { readdirSync, readFileSync, existsSync } from 'node:fs'
+import { join } from 'node:path'
+import { createHash } from 'node:crypto'
+
+const site = new URL('../site/', import.meta.url).pathname
+
+function cssFiles(dir) {
+  const out = []
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name)
+    if (e.isDirectory()) { if (e.name !== 'family') out.push(...cssFiles(p)) } else if (e.name.endsWith('.css')) out.push(p)
+  }
+  return out
+}
+
+test('no site stylesheet touches the family bar', () => {
+  for (const f of cssFiles(site)) assert.ok(!readFileSync(f, 'utf8').includes('.health-sites'), f)
+})
+
+test('the brand mark matches its licence record', () => {
+  const lic = JSON.parse(readFileSync(join(site, 'assets/brand.LICENCES.json'), 'utf8'))
+  const svg = readFileSync(join(site, 'assets', lic.asset))
+  assert.equal(createHash('sha256').update(svg).digest('hex'), lic.sha256)
+  assert.equal(lic.licence, 'CC BY 4.0')
+  assert.ok(!existsSync(join(site, 'assets/pulse.svg')))
+})
