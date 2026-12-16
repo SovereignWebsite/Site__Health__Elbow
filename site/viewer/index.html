@@ -29,6 +29,8 @@
 <script type="module" src="viewer.mjs"></script>
 <link rel="stylesheet" href="/assets/surface.css">
 <script type="module" src="/assets/mode.mjs"></script>
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -50,14 +52,16 @@
     <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
   </ul>
 </details>
-<header class="top">
+<header class="top guide-head">
   <a class="name" href="/">Elbow</a>
   <nav class="own" aria-label="This site">
     <a href="/viewer/" aria-current="page">Viewer</a>
     <a href="/start/">Start here</a>
   </nav>
+<a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics ↗</a>
+<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
 </header>
-<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Elbow · Right side</div><h1>Follow the <em>forearm.</em></h1><p>Turn the forearm, bend the wrist and switch between muscle groups. Explore how the elbow moves during a simulated racket stroke.</p><div class="rail"><a class="go" href="#movement">Move the elbow</a><a href="https://sovereignwebsite.github.io/Site__Health__Platform/">Build your own</a></div><div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><div><div class="stage-wrap">
+<main class="viewer-main" id="main"><div class="study"><div class="words"><div class="label">Elbow · Right side</div><h1>Follow the <em>forearm.</em></h1><p>Turn the forearm, bend the wrist and switch between muscle groups. Explore how the elbow moves during a simulated racket stroke.</p><div class="rail"><a class="go" href="#movement">Move the elbow</a><a href="https://platform.health.sovereignweb.site/">Build your own</a></div></div><div><div class="stage-wrap">
   <canvas id="stage" class="stage" aria-label="3D view of the right elbow, forearm and hand: humerus, radius, ulna and hand bones, with the forearm muscles when shown" role="img"></canvas>
   <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
   <p id="status" class="status" aria-live="polite">Loading the bones.</p>

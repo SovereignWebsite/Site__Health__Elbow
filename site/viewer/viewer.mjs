@@ -23,10 +23,10 @@ for (const f of document.querySelectorAll('.band-fill')) {
 }
 
 const canvas = $('stage');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x20211e);
+// The studio stage supplies the light and dark backgrounds.
 const camera = new THREE.PerspectiveCamera(35, 1, 0.005, 5);
 scene.add(new THREE.HemisphereLight(0xfffbf0, 0x3a3a36, 1.6));
 const key = new THREE.DirectionalLight(0xffffff, 1.6);
