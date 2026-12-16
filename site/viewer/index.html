@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elbow viewer: Elbow</title>
 <meta name="description" content="Tennis elbow and padel elbow in 3D: the tendon origins at the elbow, the muscles that start there, and what bends and turns them in a stroke, on one adult reference anatomy. Information, not medical advice.">
@@ -31,6 +31,8 @@
 <script type="module" src="/assets/mode.mjs"></script>
 <link rel="stylesheet" href="/assets/guide.css">
 <link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -155,6 +157,7 @@
 </ul>
 <p class="note">One adult reference anatomy, the right arm. Information, not medical advice: for an elbow problem, ask a clinician. No person's data is used or kept: everything runs in your browser.</p>
 <p><a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">Explore the padel-style stroke in Simulation</a></p><footer>
+<p class="obs">This site counts visits without cookies: <a href="/policy/#counting">how</a>. <span data-sg-obs-panel></span></p>
 <nav class="site-links" aria-label="About this site">
   <a href="/">Home</a>
   <a href="/start/">Start here</a>
