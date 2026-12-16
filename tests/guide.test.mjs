@@ -21,6 +21,8 @@ test('no site stylesheet touches the family bar', () => {
   for (const f of cssFiles(site)) assert.ok(!readFileSync(f, 'utf8').includes('.health-sites'), f)
 })
 
+const SCOPES = ['.guide-head', 'main', '.family-credit', '.study', '.switcher', '.viewer-main', 'nav.local-links']
+
 test('no site focus rule reaches the family bar', () => {
   // cl-8.programme.dev ED-R1: a bare ":focus-visible" under body also outlined the bar's links (1.6:1 on the teal).
   for (const f of cssFiles(site)) {
@@ -29,7 +31,9 @@ test('no site focus rule reaches the family bar', () => {
       if (!sel.includes(':focus-visible')) continue
       for (const s of sel.split(/,(?![^(]*\))/)) {
         if (!s.includes(':focus-visible')) continue
-        assert.ok(!/^\s*(body|html|:root)?(:has\([^)]*\))?\s*:focus-visible/.test(s), `${f}: ${s.trim()}`)
+        // ED-R3: every focus rule names one of the site's own parts, so none can reach the family bar
+        // (`body a:focus-visible` and `body *:focus-visible` fail too).
+        assert.ok(SCOPES.some((k) => s.includes(k)), `${f}: ${s.trim()}`)
       }
     }
   }

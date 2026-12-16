@@ -1,6 +1,8 @@
-"""Rebuild static local navigation. tools/local-menu.json is the site's menu from
-Site__Health overlay/files/family/family.json. Keep the pinned bar independent.
-Run before regenerating product and ingredient pages from the privacy shell.
+"""Rebuild Elbow's static site menu (the second row, below the family bar) on every page that has the
+family bar. The menu is this site's own entry ("id": "elbow", "menu") in site/family/family.json, the
+family file copied byte for byte from Site__Health, so the menu cannot drift from the hub's. The family
+bar itself is drawn by family/health-family.mjs and is not touched here. Run after copying new family
+files; tests/local-nav.test.mjs checks every page agrees with family.json.
 """
 from pathlib import Path
 from html import escape
@@ -8,7 +10,7 @@ import json, re
 
 root = Path(__file__).resolve().parents[1]
 site = root / 'site'
-menu = json.loads((root / 'tools/local-menu.json').read_text())
+menu = next(s for s in json.loads((site / 'family/family.json').read_text())['sites'] if s['id'] == 'elbow')['menu']
 for page in sorted(site.rglob('*.html')):
     source = page.read_text()
     path = '/' + page.relative_to(site).as_posix().removesuffix('index.html')
