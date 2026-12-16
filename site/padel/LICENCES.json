@@ -1,0 +1,16 @@
+{
+  "models": "../assets/models/LICENCES.json",
+  "modification": "Rigid joint animation",
+  "sources": [
+    {
+      "path": "series-0p36-0p25-100.json",
+      "sha256": "696df5a869dbbc195717449080ad068dfe0f33d3ad321237d2ce370e6e3cdb2b",
+      "source": "SovereignWebsite/Site__Health__Simulation@c4d7dabc6f454cae7dc2e62dfd16cee931e8a44d/site/runs/h3-tier-b/"
+    },
+    {
+      "path": "series-shoulder-0p36-0p25-100.json",
+      "sha256": "4b5e54fe908cd8070e50fafdf308c091b4c9bcfa3ca5ff75f26edb4665880eff",
+      "source": "SovereignWebsite/Site__Health__Simulation@c4d7dabc6f454cae7dc2e62dfd16cee931e8a44d/site/runs/h3-tier-b/"
+    }
+  ]
+}
