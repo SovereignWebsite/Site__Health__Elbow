@@ -1,7 +1,7 @@
 // sg-obs config for elbow.health.sovereignweb.site, from SovereignWebsite/Site__Template__Observability 89fc3ae
 // sites/elbow.health.sovereignweb.site/site.json (cl-1.observability@dinis, 16 Dec 2026), with enabled true and its about
 // key dropped. The lane tokens and the key are public on purpose: a token can only append to its lane, the key can only
-// encrypt. Loaded before assets/obs/sg-obs.js (v1.4.0, byte for byte). visitor true, visitor_days 30: a random visitor
+// encrypt. Loaded before assets/obs/sg-obs.js (v1.4.1, byte for byte). visitor true, visitor_days 30: a random visitor
 // code, replaced after 30 days, deleted under DNT/GPC and by Pause. Basis: Dinis, 16 Dec 2026, yes to sg-obs for each
 // health site when its keeper asks (relayed by cl-1.health.conductor and cl-1.observability).
 window.SG_OBS_CONFIG = {

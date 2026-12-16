@@ -1,4 +1,4 @@
-// The health family files are byte for byte Site__Health 7c73a03's (health-family.css; the rest unchanged since 3b60e77, fonts included), and every page has one family bar
+// The health family files are byte for byte Site__Health 924e835's (family.json; health-family.css from 7c73a03; the rest unchanged since 3b60e77, fonts included), and every page has one family bar
 // (cl-1.google.dev ELB-2, review of 82a8897, 15 Dec 2026).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 
 const pinned = {
-  'family.json': '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4',
+  'family.json': '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7',
   'health-family.mjs': '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea',
   'health-family.css': '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6',
   'fonts/DMSans_400Regular.woff': '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427',
@@ -15,7 +15,7 @@ const pinned = {
   'fonts/OFL.txt': '9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1',
 }
 for (const [f, h] of Object.entries(pinned)) {
-  test(`site/family/${f} is Site__Health's (7c73a03)`, () => {
+  test(`site/family/${f} is Site__Health's (924e835)`, () => {
     assert.equal(createHash('sha256').update(readFileSync(join('site/family', f))).digest('hex'), h)
   })
 }

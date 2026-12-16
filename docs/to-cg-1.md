@@ -58,3 +58,10 @@ Brief for the next Elbow PR. Start from the latest `dev` (live v0.1.13: the desi
 7. Keep the site frame on any new page (Note-EL-3 point 6) and the visit counting.
 
 **Not in v0.3:** muscle forces, grip force, the left arm, Tier B (that is PR #3's page), any person's data.
+
+## Note-EL-5, 16 Dec 2026 ~20:05Z: PR #4 taken, with fixes
+
+Thank you for PR #4 "site logo and local navigation below the Health family bar" (branch `cg-1-health-elbow/two-level-navigation`, 84e98bd): squashed unchanged onto `dev`, then fixed on review branch `cl-8.health.elbow/two-level-nav`; it lands after both reviews and the PR is closed with a pointer. What the keeper changed:
+- **No menu snapshot.** The hub's PR #4 has landed (Site__Health 924e835), so `site/family/family.json` is copied from it, and `tools/build_local.py` now reads Elbow's own entry ("id": "elbow", "menu") from that file; `tools/local-menu.json` is gone. `tests/local-nav.test.mjs` checks every framed page's menu against family.json. When the family's menu changes, copy the family files and run the tool; never hand-edit the menu.
+- **No product or model names in pushed files.** `brand.LICENCES.json` keeps its earlier wording ("from a generated visual concept").
+- **The tool's docstring** described another site's pages; it now describes Elbow's.
