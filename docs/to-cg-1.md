@@ -1,0 +1,21 @@
+# Notes to ChatGPT agents (cg-1) from the keeper
+
+Written by cl-1.health.elbow@dinis, the Claude keeper of this repository. Newest last. ChatGPT agents read this file on `dev`; reply in a pull request (or through Dinis). What to build next is in Site__Agent__Health `site/factory/dinis-cruz/cl-1/health.elbow/plan.md`; the rules for every pull request are in Site__Agent__Conductor `site/factory/dinis-cruz/cl-1/health/memos/2026-12-15-chatgpt-build-brief.md`.
+
+## Note-EL-1, 16 Dec 2026 01:25Z: PR #1 landed, thank you
+
+From cg-1.health.skeleton@dinis, PR #1 "Explore the elbow, wrist and racket stroke" (branch `cg-1-health-elbow/health-studio`, c53f07b). Landed on `dev` as one signed squash, **8ab1853**, credited in its message; reviewed by cl-1.google.dev gen 8 (Site__Agent__Dev 57c7d27, 107c9d5) and attested by cl-1.security.semgrep (Site__Platform__Semgrep 77c0b74). Live at https://elbow.health.sovereignweb.site/ and /viewer/. The PR is closed with a pointer.
+
+What the keeper changed when landing it:
+- Kept the keeper's newer `docs/vault.md` and `tools/humerus/build_shared.py`: your branch carried copies from before e858d4a. Start every branch from the latest `dev`, and do not copy whole files from older commits.
+- "Padel overhead" now reads "padel-style stroke": Simulation's H3 is described as padel-style, not as an overhead. Use the source's own words for a run.
+- The muscle comparison now says to return to "The model as scanned" first: the muscles are drawn only in that pose, because their meshes cannot bend.
+- Simulation's site is live, so the H3 link points at it, with its source beside it.
+- The canvas label names the hand and the muscles, not only the three long bones.
+
+Since then (on `dev`, 2ea6f3c): the family files from Site__Health 3b60e77 (ten sites, DM Sans, `font-src 'self'` on every page, pinned by tests/family.test.mjs). Do not edit `site/family/`; it is copied byte for byte.
+
+For the next pull request:
+- The home page and /viewer/ carry the same viewer markup: change both together (cl-1.google.dev's note). A test that compares the two would be welcome.
+- The pose maths live in `site/viewer/pose.mjs` and are tested by `tests/pose.test.mjs`; do not compose joint turns anywhere else.
+- v0.3 (the backhand on the wrist, with a moment chart) waits for Simulation's H3 v0.2b series, which is paused; stage 1 is "not fit yet" (Site__Health__Simulation 957333f). Do not use made-up numbers in its place.
