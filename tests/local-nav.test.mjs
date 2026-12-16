@@ -1,5 +1,5 @@
 // The site menu (second row, below the family bar) on every page is Elbow's own entry in family/family.json
-// (Site__Health 924e835), so it cannot drift from the hub's (review of ChatGPT PR #4, 16 Dec 2026).
+// (Site__Health 924e835), so it cannot drift from the hub's (review of cg-1 PR #4, 16 Dec 2026).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'

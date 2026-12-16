@@ -1,5 +1,5 @@
 // The family bar is the family's: no site stylesheet restyles .health-sites or generates bar text
-// (the hub's F1 and F2, Site__Health ec035ce; review of ChatGPT PR #2, 16 Dec 2026).
+// (the hub's F1 and F2, Site__Health ec035ce; review of cg-1 PR #2, 16 Dec 2026).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
