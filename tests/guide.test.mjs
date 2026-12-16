@@ -21,6 +21,20 @@ test('no site stylesheet touches the family bar', () => {
   for (const f of cssFiles(site)) assert.ok(!readFileSync(f, 'utf8').includes('.health-sites'), f)
 })
 
+test('no site focus rule reaches the family bar', () => {
+  // cl-8.programme.dev ED-R1: a bare ":focus-visible" under body also outlined the bar's links (1.6:1 on the teal).
+  for (const f of cssFiles(site)) {
+    for (const rule of readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').split('}')) {
+      const sel = rule.split('{')[0]
+      if (!sel.includes(':focus-visible')) continue
+      for (const s of sel.split(/,(?![^(]*\))/)) {
+        if (!s.includes(':focus-visible')) continue
+        assert.ok(!/^\s*(body|html|:root)?(:has\([^)]*\))?\s*:focus-visible/.test(s), `${f}: ${s.trim()}`)
+      }
+    }
+  }
+})
+
 test('the brand mark matches its licence record', () => {
   const lic = JSON.parse(readFileSync(join(site, 'assets/brand.LICENCES.json'), 'utf8'))
   const svg = readFileSync(join(site, 'assets', lic.asset))

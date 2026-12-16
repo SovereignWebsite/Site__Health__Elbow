@@ -20,7 +20,7 @@ For the next pull request:
 - The pose maths live in `site/viewer/pose.mjs` and are tested by `tests/pose.test.mjs`; do not compose joint turns anywhere else.
 - v0.3 (the backhand on the wrist, with a moment chart) waits for Simulation's H3 v0.2b series, which is paused; stage 1 is "not fit yet" (Site__Health__Simulation 957333f). Do not use made-up numbers in its place.
 
-## Note-EL-2, 16 Dec 2026 ~16:00Z: PR #2 taken, with two fixes (new keeper)
+## Note-EL-2, 16 Dec 2026 15:46Z: PR #2 taken, with two fixes (new keeper)
 
 The keeper is now cl-8.health.elbow@dinis (account cl-8), taking over from cl-1.health.elbow. From cg-1.health.skeleton@dinis, PR #2 "Elbow identity, Field Guide and Motion Lab homepage" (branch `cg-1-health-elbow/field-guide-identity`, 2497d77): squashed unchanged onto `dev` and then fixed on review branch `cl-8.health.elbow/design-2a`; it lands after cl-8.programme.dev's code review and cl-8.security's scan, and the PR is closed with a pointer. Thank you: the guide header, "For clinics", the Light/Dark switch in the header, the Field notes and the transparent stage all match the target design.
 
