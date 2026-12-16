@@ -1,0 +1,20 @@
+{
+  "links": [
+    [
+      "Viewer",
+      "/viewer/"
+    ],
+    [
+      "Start here",
+      "/start/"
+    ],
+    [
+      "Use with your AI",
+      "/agents/"
+    ]
+  ],
+  "clinic": [
+    "For clinics",
+    "https://platform.health.sovereignweb.site/work-with-us/#clinicians"
+  ]
+}
