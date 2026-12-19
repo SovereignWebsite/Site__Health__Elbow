@@ -64,5 +64,36 @@
    "trimesh": "4.5.3",
    "fast_simplification": "0.2.0"
   }
+ },
+ {
+  "asset": "elbow-layers.json",
+  "sha256": "d40d7b17685f76aff28c8ed5eabbb0c7725e260d9116003c71f5899adc3646f9",
+  "built_by": "tools/elbow/build_layers.py",
+  "source": "https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip",
+  "source_sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+  "parts": [
+   "FJ2810 Skin FMA7163 (cropped to the right arm, 14137 of 203382 source triangles, simplified to 5999 triangles)",
+   "FJ1478 Long head of right biceps brachii FMA37686",
+   "FJ1512 Short head of right biceps brachii FMA37684 (simplified from 1856 to 1500 triangles)",
+   "FJ1486 Right brachialis FMA37668 (simplified from 1746 to 1500 triangles)",
+   "FJ1487 Right brachioradialis FMA38486 (simplified from 4874 to 1499 triangles)",
+   "FJ1479 Long head of right triceps brachii FMA37699 (simplified from 1588 to 1500 triangles)",
+   "FJ1477 Lateral head of right triceps brachii FMA37697 (simplified from 2606 to 1500 triangles)",
+   "FJ1480 Medial head of right triceps brachii FMA37695"
+  ],
+  "version": "4.0",
+  "retrieved": "2026-12-15",
+  "licence": "CC-BY-4.0",
+  "licence_url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+  "attribution": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "changes": "Skin cropped to the right arm (the rule is in the file as skin.crop) and simplified (trimesh quadric decimation) to at most 6,000 triangles; muscle meshes simplified to at most 1,500 triangles per file. All turned to Y up and +Z anterior, mm to metres, moved so the elbow flexion centre of elbow-right.json is the origin, stored as 0.1 mm integers; skinning weights for the skin and a 0..255 position along each muscle added (tools/elbow/build_layers.py).",
+  "same_archive_as": "Site__Health__Skeleton site/experiments/atlas-01/LICENCES.json",
+  "vault": "About 370 KB, in git beside elbow-right.json; moves to the vault with it.",
+  "tools": {
+   "python": "3.13.18",
+   "numpy": "2.5.3",
+   "trimesh": "4.5.3",
+   "fast_simplification": "0.2.0"
+  }
  }
 ]
