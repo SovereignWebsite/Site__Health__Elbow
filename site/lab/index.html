@@ -149,9 +149,10 @@
 
 <section id="racket" class="lab-panel" aria-labelledby="h-racket" hidden>
   <h2 id="h-racket">Racket hit</h2>
-  <p>Simulation's synthetic padel-style stroke (H3, designed, not measured) replays here 20 times slower: the elbow straightens and the forearm turns towards thumb up. The wrist is held as scanned, as in the viewer. Watch the colours of the extensor lines through the stroke.</p>
+  <p>Simulation's synthetic overhead stroke (H3 Tier B: a serve-like shape Simulation designed and calibrated to tennis serve data; not measured, and not a padel recording) replays here 20 times slower: the elbow straightens and the forearm turns towards thumb up. The wrist is held as scanned, as in the viewer. Watch the colours of the muscle lines through the stroke. For people, H3 is inconclusive: <a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">see the run on Simulation</a>.</p>
+  <p class="caption">A different run, on the backhand, is where tennis and padel elbow come in:</p>
   <div class="buttons">
-    <button type="button" data-play="backhand">Play the stroke</button>
+    <button type="button" data-play="overhead">Play the stroke</button>
     <button type="button" data-pause>Pause</button>
   </div>
   <label for="scrub-racket">Through the stroke</label>
@@ -235,13 +236,13 @@
     <li><code>elbow.slice({axis: 'axial' | 'sagittal' | 'coronal', at: -1 to 1, thick: mm})</code>, or <code>elbow.slice(null)</code> to stop slicing.</li>
     <li><code>elbow.view(name)</code>: arm, elbow, lateral, wrist (also front, side, medial).</li>
     <li><code>elbow.mode(name)</code>: explore, muscles, racket, injury, exercises, mine, code.</li>
-    <li><code>elbow.play(name)</code>: backhand, isometric, eccentric, tyler, rotation, grip; <code>elbow.pause()</code>; <code>elbow.frame(t)</code> with t from 0 to 1 through the clip.</li>
+    <li><code>elbow.play(name)</code>: overhead, isometric, eccentric, tyler, rotation, grip; <code>elbow.pause()</code>; <code>elbow.frame(t)</code> with t from 0 to 1 through the clip.</li>
     <li><code>elbow.muscles()</code>: each line's name, length_change_pct, velocity (% of rest length per second) and working (lengthening, shortening, holding or resting).</li>
     <li><code>elbow.pins()</code>, <code>elbow.log()</code>: read your own pins and log (only when you call them); <code>elbow.addPin({x, y, z, label, pain})</code> in metres in the model's frame; <code>elbow.clearPins()</code>.</li>
     <li><code>elbow.commands([...])</code>: the same as the box below.</li>
   </ul>
   <label for="cmd">Commands (JSON)</label>
-  <textarea id="cmd" class="cmd" rows="5" spellcheck="false">[{"set":["wrist_flex",-30]},{"slice":{"axis":"axial","at":0.1}},{"play":"backhand"}]</textarea>
+  <textarea id="cmd" class="cmd" rows="5" spellcheck="false">[{"set":["wrist_flex",-30]},{"slice":{"axis":"axial","at":0.1}},{"play":"overhead"}]</textarea>
   <div class="buttons"><button type="button" id="run">Run</button></div>
   <p id="cmd-result" class="hint" aria-live="polite"></p>
   <p class="hint">Commands can pose, show, slice, play and add or clear pins; none reads or exports your pins or log.</p>

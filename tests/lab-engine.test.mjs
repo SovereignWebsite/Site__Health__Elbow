@@ -131,7 +131,7 @@ test('clips: the H3 stroke maps pro_sup = pro_sup_r - 90, holds the wrist and en
 })
 
 test('commands: JSON arrays of known commands only', () => {
-  const ok = parseCommands('[{"set":["wrist_flex",-30]},{"slice":{"axis":"axial","at":0.1}},{"play":"backhand"}]')
+  const ok = parseCommands('[{"set":["wrist_flex",-30]},{"slice":{"axis":"axial","at":0.1}},{"play":"overhead"}]')
   assert.deepEqual(ok.map((c) => c.op), ['set', 'slice', 'play'])
   assert.deepEqual(ok[1].args[0], { axis: 'axial', at: 0.1, thick: 12 })
   assert.throws(() => parseCommands('elbow.set("wrist_flex", 3)'), /not JSON/)

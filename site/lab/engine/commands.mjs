@@ -5,7 +5,7 @@
 export const JOINTS = ['elbow_flex', 'pro_sup', 'wrist_flex', 'wrist_dev'];
 export const LAYERS = ['skin', 'muscles', 'lines', 'bones'];
 export const VIEWS = ['arm', 'elbow', 'lateral', 'wrist', 'front', 'side', 'medial'];
-export const CLIPS = ['backhand', 'isometric', 'eccentric', 'tyler', 'rotation', 'grip'];
+export const CLIPS = ['overhead', 'isometric', 'eccentric', 'tyler', 'rotation', 'grip'];
 export const PRESET_NAMES = ['mills', 'cozens', 'neutral', 'rest'];
 export const MODES = ['explore', 'muscles', 'racket', 'injury', 'exercises', 'mine', 'code'];
 export const COMMANDS = ['set', 'pose', 'layer', 'slice', 'view', 'play', 'pause', 'frame', 'mode', 'addPin', 'clearPins'];

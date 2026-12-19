@@ -354,7 +354,7 @@ function setView(name) {
   const lm = landmarks;
   const wrist = transformPoint(mats[2], lm.wrist_centre);
   const v = {
-    arm: { yaw: -0.35, pitch: 0.08, dist: 1.05, t: [0, -0.04, 0.01] },
+    arm: { yaw: -0.35, pitch: 0.08, dist: 1.4, t: [0, -0.07, 0.01] },
     elbow: { yaw: -0.55, pitch: 0.15, dist: 0.3, t: [0, 0, 0] },
     lateral: { yaw: -Math.PI / 2, pitch: 0.1, dist: 0.15, t: lm.lateral_epicondyle },
     wrist: { yaw: 0.2, pitch: 0.2, dist: 0.24, t: wrist },
@@ -465,15 +465,15 @@ async function loadH3() {
   return h3Series;
 }
 function clipDef(name) {
-  if (name === 'backhand') return h3Clip(h3Series.series.baseline.samples, rig.rest);
+  if (name === 'overhead') return h3Clip(h3Series.series.baseline.samples, rig.rest);
   const ex = EXERCISES[name];
   if (!ex) throw new Error(`unknown clip ${name}`);
   return { label: ex.label, text: ex.text, duration: clipDuration(ex), at: (t) => sampleClip(ex, t) };
 }
 async function play(name, { start = true } = {}) {
   if (!rig) return;
-  if (name !== 'backhand' && !EXERCISES[name]) throw new Error(`unknown clip ${name}`);
-  if (name === 'backhand') {
+  if (name !== 'overhead' && !EXERCISES[name]) throw new Error(`unknown clip ${name}`);
+  if (name === 'overhead') {
     try { await loadH3(); } catch { callout.textContent = 'The stroke file did not load.'; return; }
   }
   clip = { name, def: clipDef(name), t: 0, playing: start };
@@ -487,11 +487,10 @@ function applyClipFrame() {
   const s = clip.def.at(clip.t);
   for (const j of JOINTS) pose[j] = clampJoint(j, s.pose[j]);
   resisted = s.resisted || [];
-  arrowKind = s.arrow;
+  arrowKind = clip.name === 'overhead' ? null : s.arrow; // the flexion arrow belongs to the backhand run, not this overhead stroke
   poseDirty = true; dirty = true;
   const contact = !!s.contact;
-  $('contact').classList.toggle('lit', contact);
-  callout.textContent = clip.name === 'backhand' ? (contact ? 'Ball contact: the arrow shows the direction the wrist is forced (into flexion).' : 'The stroke, 20 times slower.')
+  callout.textContent = clip.name === 'overhead' ? (contact ? 'Impact: in this designed stroke the racket reaches top speed exactly here.' : 'The stroke, 20 times slower.')
     : s.arrow === 'resist' ? 'The arrow is the push of a hand or band; the wrist holds still against it.' : '';
   for (const el of all('[data-scrub]')) if (document.activeElement !== el) el.value = (clip.t / clip.def.duration).toFixed(3);
 }
@@ -514,12 +513,12 @@ function setMode(name) {
   pinGroup.visible = name === 'mine' || name === 'code';
   callout.textContent = '';
   picked.textContent = name === 'mine' ? 'Click or tap the model to drop a pin.' : 'Nothing picked.';
-  if (name !== 'code' && clip && !((name === 'racket' && clip.name === 'backhand') || (name === 'exercises' && EXERCISES[clip.name]))) {
+  if (name !== 'code' && clip && !((name === 'racket' && clip.name === 'overhead') || (name === 'exercises' && EXERCISES[clip.name]))) {
     stopClip(); clip = null; arrowKind = null; resisted = []; placeArrow(); $('contact').classList.remove('lit');
   }
   if (rig && from !== name) {
     if (name === 'injury') { setPose(PRESETS.neutral.pose); setView('lateral'); }
-    if (name === 'racket' && !clip) { setView('arm'); play('backhand', { start: !reduceMotion }); }
+    if (name === 'racket' && !clip) { setView('arm'); play('overhead', { start: !reduceMotion }); }
     if (name === 'exercises' && !clip) { setView('arm'); play('eccentric', { start: !reduceMotion }); }
   }
   if (name === 'mine') { renderPins(); renderLog(); }
