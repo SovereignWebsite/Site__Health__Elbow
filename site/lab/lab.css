@@ -1,0 +1,94 @@
+/* The Elbow Lab. Colours come from the site's tokens in /assets/surface.css (--paper, --text, --quiet, --signal,
+   --edge, --action, --on, --sheet), which switch for light and dark. The 3D stage keeps a dark background in both. */
+body .study.lab{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:"head head" "stage panel";align-items:start;gap:1.2rem 2rem}
+.lab .lab-head{grid-area:head}
+.lab .lab-stage{grid-area:stage;min-width:0;position:sticky;top:.5rem}
+.lab .lab-panels{grid-area:panel;min-width:0}
+body .study.lab h1{font-size:clamp(2.2rem,4vw,3.6rem);margin:.3rem 0 .6rem}
+body .study.lab .about{max-width:70ch;font-size:1rem}
+.lab .modes,.lab .views,.lab .buttons,.lab .axis{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+body .study.lab button,body .study.lab .file-button{min-height:44px;padding:.5rem .8rem;font:650 .9rem/1.3 system-ui;border:1px solid var(--edge);border-radius:.55rem;background:var(--sheet);color:var(--text);cursor:pointer}
+body .study.lab button[aria-pressed=true]{background:var(--action);color:var(--on);border-color:var(--action);padding:.5rem .8rem}
+body .study.lab button:hover,body .study.lab .file-button:hover{border-color:var(--signal)}
+.lab .modes button{flex:0 1 auto}
+.lab .stage-wrap{position:relative;border:1px solid var(--edge);border-radius:1rem;overflow:hidden;background:#20211e;margin:0}
+.lab .stage{display:block;width:100%;height:min(68vh,600px);touch-action:none;cursor:grab}
+.lab .stage:active{cursor:grabbing}
+.lab .picked,.lab .status,.lab .callout{position:absolute;left:.6rem;right:.6rem;margin:0;padding:.2rem .5rem;border-radius:4px;background:rgba(20,21,19,.78);color:#ecebe6;font-size:.85rem;max-width:none;width:fit-content}
+.lab .picked{bottom:.6rem}
+.lab .status{top:.6rem}
+.lab .callout{top:.6rem;color:#ffe08a}
+.lab .status:empty,.lab .callout:empty{display:none}
+body .study.lab .hint{font-size:.88rem;margin:.3rem 0;max-width:none}
+.lab .legend,.lab .chart-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.88rem;color:var(--quiet)}
+.lab .sw{display:inline-block;width:1.1rem;height:.6rem;border-radius:2px;vertical-align:middle}
+.sw-lengthening{background:#e8590c}.sw-shortening{background:#1c7ed6}.sw-holding{background:#a23fc0}.sw-resting{background:#8f8a80}
+.sw-longer{background:#f2b48c}.sw-shorter{background:#93bde8}
+.sw-lateral{background:#ff9a3c}.sw-medial{background:#5a8fd9}
+.sw-rest{background:#1c7ed6}.sw-activity{background:#e8590c}.sw-worst{background:#c92a2a}
+.lab .lab-panel{border:1px solid var(--edge);border-radius:1rem;background:var(--sheet);padding:1rem 1.1rem}
+body .study.lab .lab-panel h2{font:500 1.5rem/1.2 var(--face);margin:0 0 .6rem;letter-spacing:-.02em}
+body .study.lab .lab-panel h3{font:600 1.05rem/1.3 system-ui;margin:1.2rem 0 .4rem;color:var(--text)}
+body .study.lab .lab-panel p{max-width:none}
+body .study.lab .caption{color:var(--text);border-left:3px solid var(--signal);padding-left:.7rem;font-size:.95rem}
+body .study.lab .contact{opacity:.75}
+body .study.lab .contact.lit{opacity:1;background:var(--mist);padding:.5rem .7rem;border-radius:.4rem}
+body .study.lab .note{font-size:.92rem;border-left:3px solid var(--action);padding-left:.7rem;color:var(--text)}
+.lab .layers{display:grid;gap:.3rem}
+.lab .layer{display:grid;grid-template-columns:minmax(8rem,auto) minmax(0,1fr);align-items:center;gap:.2rem .8rem}
+.lab .layer .hint{grid-column:1/-1}
+body .study.lab .layer label{margin:0;display:flex;align-items:center;gap:.4rem;min-height:44px}
+.lab input[type=checkbox]{width:1.2rem;height:1.2rem;accent-color:var(--action)}
+.lab input[type=range]{width:100%;accent-color:var(--action);min-height:44px}
+.lab .slice{border:1px solid var(--edge);border-radius:.6rem;margin:1rem 0 0;padding:.6rem .8rem}
+.lab .slice legend{font-weight:650;padding:0 .3rem}
+.lab output{font-variant-numeric:tabular-nums;color:var(--signal);font-weight:650}
+.lab .control{margin:0 0 .6rem}
+body .study.lab .control label,body .study.lab .slice label{display:inline;font-weight:650}
+.lab .table-wrap{overflow-x:auto;margin:.8rem 0}
+.lab .readout{width:100%;border-collapse:collapse;font-size:.9rem;font-variant-numeric:tabular-nums}
+.lab .readout caption{text-align:left;color:var(--quiet);font-size:.85rem;padding-bottom:.3rem}
+.lab .readout th,.lab .readout td{text-align:left;padding:.25rem .4rem;border-bottom:1px solid var(--edge)}
+.lab .readout th[scope=row]{font-weight:600}
+.lab .st{white-space:nowrap}
+.lab .st::before{content:"";display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.35rem;vertical-align:-1px}
+.st-lengthening::before{background:#e8590c}.st-shortening::before{background:#1c7ed6}.st-holding::before{background:#a23fc0}.st-resting::before{background:#8f8a80}
+body .study.lab label[for^=scrub]{display:block;margin-top:.6rem;font-weight:650}
+.lab .scrub{display:block}
+.lab .live{font-size:.9rem;color:var(--text)}
+.lab ul.plain{padding-left:0;list-style:none}
+.lab .pins{padding-left:1.2rem}
+.lab .pins li{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;margin:.5rem 0;padding:.4rem 0;border-bottom:1px solid var(--edge)}
+.lab .pins input[type=text]{flex:1 1 12rem}
+.lab .pins input[type=range]{flex:1 1 8rem;width:auto}
+.lab input[type=text],.lab input[type=number],.lab input[type=date],.lab textarea{font:inherit;font-size:.95rem;min-height:44px;padding:.35rem .5rem;border:1px solid var(--edge);border-radius:.4rem;background:var(--paper);color:var(--text);width:100%;max-width:100%}
+.lab .log-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem .9rem}
+.lab .log-form .wide{grid-column:1/-1}
+body .study.lab .log-form label{display:block;font-size:.88rem;margin:0 0 .2rem}
+.lab .chart-wrap{margin:1rem 0 .4rem;text-align:left}
+.lab .chart{width:100%;height:auto;background:var(--paper);border:1px solid var(--edge);border-radius:.5rem}
+.lab .chart .grid{stroke:var(--edge);stroke-width:1}
+.lab .chart .tick{fill:var(--quiet);font-size:12px;font-family:system-ui,sans-serif}
+.lab .chart .series{stroke-width:2.5}
+.lab .chart .series-rest{stroke:#1c7ed6;fill:#1c7ed6}
+.lab .chart .series-activity{stroke:#e8590c;fill:#e8590c}
+.lab .chart .series-worst{stroke:#c92a2a;fill:#c92a2a}
+.lab .chart polyline.series{fill:none}
+.lab .log-list li{font-size:.9rem;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.lab .file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+main .lab .buttons:has(.file-input:focus-visible) .file-button{outline:.2rem solid var(--signal);outline-offset:3px}
+.lab .file-button{display:inline-flex;align-items:center}
+.lab .cmd{font:.88rem/1.45 ui-monospace,SFMono-Regular,Menlo,monospace}
+.lab .state{max-height:22rem;overflow:auto;font-size:.8rem;background:var(--paper);color:var(--text);border:1px solid var(--edge)}
+.lab .api li{font-size:.9rem;margin:.3rem 0}
+.lab .api code,.lab .state{overflow-wrap:anywhere}
+main .lab .state:focus-visible{outline:.2rem solid var(--signal);outline-offset:2px}
+@media (max-width:900px){
+  body .study.lab{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "panel"}
+  .lab .lab-stage{position:static}
+  .lab .stage{height:min(62vh,440px)}
+}
+@media (max-width:420px){
+  body .study.lab button,body .study.lab .file-button{font-size:.85rem;padding:.45rem .6rem}
+  .lab .lab-panel{padding:.8rem}
+}

@@ -27,7 +27,7 @@ test('config: enabled, this host only, visitor code for 30 days, policy links', 
   assert.ok(!/BEGIN (RSA )?PRIVATE KEY/.test(src), 'no private key')
 })
 
-const counted = ['site/index.html', 'site/viewer/index.html', 'site/agents/index.html', 'site/start/index.html', 'site/policy/index.html']
+const counted = ['site/index.html', 'site/viewer/index.html', 'site/agents/index.html', 'site/start/index.html', 'site/policy/index.html', 'site/lab/index.html', 'site/padel/index.html']
 for (const p of counted) {
   test(`${p} counts visits: config then client, and the panel`, () => {
     const s = readFileSync(p, 'utf8')

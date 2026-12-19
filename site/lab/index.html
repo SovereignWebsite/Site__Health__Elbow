@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://dev.send.sgraph.ai; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elbow Lab: Elbow</title>
+<meta name="description" content="An Elbow Lab in 3D: slice the right arm like an MRI, watch the forearm muscle lines lengthen and shorten, replay a synthetic racket stroke, see the tendon origins of tennis and padel elbow, picture exercises and keep a private pain log in your browser. Information, not medical advice.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elbow">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://elbow.health.sovereignweb.site/lab/">
+<meta property="og:title" content="Elbow Lab: Elbow">
+<meta property="og:description" content="An Elbow Lab in 3D: slice the right arm like an MRI, watch the forearm muscle lines lengthen and shorten, replay a synthetic racket stroke, see the tendon origins of tennis and padel elbow, picture exercises and keep a private pain log in your browser. Information, not medical advice.">
+<meta property="og:image" content="https://elbow.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Elbow">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Elbow Lab: Elbow">
+<meta name="twitter:description" content="An Elbow Lab in 3D: slice the right arm like an MRI, watch the forearm muscle lines lengthen and shorten, replay a synthetic racket stroke, see the tendon origins of tennis and padel elbow, picture exercises and keep a private pain log in your browser. Information, not medical advice.">
+<meta name="twitter:image" content="https://elbow.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://elbow.health.sovereignweb.site/lab/">
+<link rel="stylesheet" href="/page.css">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
+<script type="module" src="lab.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
+<script defer src="/assets/obs/config.js"></script>
+<script defer src="/assets/obs/sg-obs.js"></script>
+<link rel="stylesheet" href="/assets/local-nav.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
+<details class="family-credit">
+  <summary>Sovereign Website</summary>
+  <ul>
+    <li><a href="/start/">Start here</a></li>
+    <li><a href="/agents/">Use with your AI</a></li>
+    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
+    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
+    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
+    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
+    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
+    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
+    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
+    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
+    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
+    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
+  </ul>
+</details>
+<header class="top guide-head">
+  <a class="name" href="/">Elbow</a>
+  <nav class="own local-links" aria-label="This site"><a href="/viewer/">Viewer</a><a href="/start/">Start here</a><a href="/agents/">Use with your AI</a></nav>
+  <a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics <span aria-hidden="true">↗</span></a>
+<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
+</header>
+<main class="lab-main" id="main">
+<div class="study lab">
+<div class="words lab-head">
+  <div class="label">Elbow · Lab · Right side</div>
+  <h1>Elbow <em>Lab.</em></h1>
+  <p class="about">One adult reference anatomy (BodyParts3D, CC BY 4.0), right arm. A model for understanding, not a diagnosis. Information, not medical advice.</p>
+  <div class="modes" role="group" aria-label="Lab modes">
+    <button type="button" data-mode="explore" aria-pressed="true" aria-controls="explore">Explore (MRI view)</button>
+    <button type="button" data-mode="muscles" aria-pressed="false" aria-controls="muscles">Muscles working</button>
+    <button type="button" data-mode="racket" aria-pressed="false" aria-controls="racket">Racket hit</button>
+    <button type="button" data-mode="injury" aria-pressed="false" aria-controls="injury">Injury view</button>
+    <button type="button" data-mode="exercises" aria-pressed="false" aria-controls="exercises">Exercises</button>
+    <button type="button" data-mode="mine" aria-pressed="false" aria-controls="my-elbow">My elbow</button>
+    <button type="button" data-mode="code" aria-pressed="false" aria-controls="code">Code</button>
+  </div>
+</div>
+<div class="lab-stage">
+  <div class="stage-wrap">
+    <canvas id="stage" class="stage" aria-label="3D view of the right arm: skin, muscles, muscle lines and bones of the elbow, forearm and hand, in the pose set by the controls" role="img"></canvas>
+    <p id="picked" class="picked" aria-live="polite">Nothing picked.</p>
+    <p id="status" class="status" aria-live="polite">Loading the bones.</p>
+    <p id="callout" class="callout" aria-live="polite"></p>
+  </div>
+  <div class="views" role="group" aria-label="Zoom">
+    <button type="button" data-view="arm" aria-pressed="false">Whole arm</button>
+    <button type="button" data-view="elbow" aria-pressed="false">Elbow joint</button>
+    <button type="button" data-view="lateral" aria-pressed="false">Lateral epicondyle</button>
+    <button type="button" data-view="wrist" aria-pressed="false">Wrist</button>
+  </div>
+  <p class="hint">Drag to turn the view; scroll or pinch to zoom. Click or tap a part to name it. Holding shows only where something pushes against the hand (an isometric hold, Cozen's position).</p>
+  <div class="legend" role="group" aria-label="Colours of the muscle lines and muscles in Muscles working, Racket hit and Exercises">
+    <span><span class="sw sw-lengthening" aria-hidden="true"></span> Lengthening</span>
+    <span><span class="sw sw-shortening" aria-hidden="true"></span> Shortening</span>
+    <span><span class="sw sw-holding" aria-hidden="true"></span> Holding</span>
+    <span><span class="sw sw-resting" aria-hidden="true"></span> Resting</span>
+    <span><span class="sw sw-longer" aria-hidden="true"></span> Still, longer than at rest</span>
+    <span><span class="sw sw-shorter" aria-hidden="true"></span> Still, shorter than at rest</span>
+  </div>
+</div>
+
+<div class="lab-panels">
+<section id="explore" class="lab-panel" aria-labelledby="h-explore">
+  <h2 id="h-explore">Explore: layers and slices</h2>
+  <p>Show or fade each layer, then cut a slab through the arm, as an MRI shows one slice at a time.</p>
+  <div class="layers">
+    <div class="layer"><label><input type="checkbox" data-layer="skin" checked> Skin</label> <input type="range" min="0" max="1" step="0.05" value="0.35" data-opacity="skin" aria-label="Skin opacity"> <span class="hint" id="skin-note">Loading.</span></div>
+    <div class="layer"><label><input type="checkbox" data-layer="muscles" checked> Muscles</label> <input type="range" min="0" max="1" step="0.05" value="0.8" data-opacity="muscles" aria-label="Muscle opacity"> <span class="hint" id="muscle-note"></span></div>
+    <div class="layer"><label><input type="checkbox" data-layer="lines" checked> Tendon lines</label> <input type="range" min="0" max="1" step="0.05" value="1" data-opacity="lines" aria-label="Tendon line opacity"></div>
+    <div class="layer"><label><input type="checkbox" data-layer="bones" checked> Bones</label> <input type="range" min="0" max="1" step="0.05" value="1" data-opacity="bones" aria-label="Bone opacity"></div>
+  </div>
+  <fieldset class="slice">
+    <legend>MRI slice</legend>
+    <div class="axis" role="group" aria-label="Slice direction">
+      <button type="button" data-axis="off" aria-pressed="true">Off</button>
+      <button type="button" data-axis="axial" aria-pressed="false">Axial (across the arm)</button>
+      <button type="button" data-axis="sagittal" aria-pressed="false">Sagittal (lateral to medial)</button>
+      <button type="button" data-axis="coronal" aria-pressed="false">Coronal (back to front)</button>
+    </div>
+    <label for="slice-at">Position</label> <output id="slice-at-out" for="slice-at">0</output>
+    <input id="slice-at" type="range" min="-1" max="1" step="0.01" value="0.02">
+    <label for="slice-thick">Thickness (mm)</label> <output id="slice-thick-out" for="slice-thick">12</output>
+    <input id="slice-thick" type="range" min="1" max="60" step="1" value="12">
+    <p class="hint">A slab of the model between two cutting planes; the inside of each cut shell shows darker. Not an image of anyone's elbow.</p>
+  </fieldset>
+</section>
+
+<section id="muscles" class="lab-panel" aria-labelledby="h-muscles" hidden>
+  <h2 id="h-muscles">Muscles working</h2>
+  <p class="caption">Lengthening or shortening of a straight-line stand-in, from the joint angles; not a muscle force or a measured activation.</p>
+  <div class="pose" id="pose-controls">
+    <div class="control"><label for="j-elbow_flex">Elbow flexion</label> <output id="j-elbow_flex-out" for="j-elbow_flex">0</output><input id="j-elbow_flex" data-joint="elbow_flex" type="range" min="0" max="130" step="1" value="17"><p class="hint">0 straight, 130 fully bent.</p></div>
+    <div class="control"><label for="j-pro_sup">Forearm rotation</label> <output id="j-pro_sup-out" for="j-pro_sup">0</output><input id="j-pro_sup" data-joint="pro_sup" type="range" min="-90" max="90" step="1" value="-85"><p class="hint">-90 palm up (supination), 0 thumb up, +90 palm down (pronation).</p></div>
+    <div class="control"><label for="j-wrist_flex">Wrist flexion</label> <output id="j-wrist_flex-out" for="j-wrist_flex">0</output><input id="j-wrist_flex" data-joint="wrist_flex" type="range" min="-70" max="70" step="1" value="1"><p class="hint">Positive bends the palm towards the forearm, negative bends the hand back.</p></div>
+    <div class="control"><label for="j-wrist_dev">Wrist deviation</label> <output id="j-wrist_dev-out" for="j-wrist_dev">0</output><input id="j-wrist_dev" data-joint="wrist_dev" type="range" min="-25" max="35" step="1" value="3"><p class="hint">Positive towards the little finger, negative towards the thumb.</p></div>
+    <button type="button" id="rest">The model as scanned</button>
+  </div>
+  <div class="table-wrap">
+  <table class="readout">
+    <caption>Each line against the model as scanned</caption>
+    <thead><tr><th scope="col">Line</th><th scope="col">Length change</th><th scope="col">Rate (% per s)</th><th scope="col">Now</th></tr></thead>
+    <tbody id="readout"></tbody>
+  </table>
+  </div>
+  <p class="hint">Lines: ECRB, FCR and pronator teres as in the viewer; the other muscles' lines run from the top to the bottom of each muscle as scanned, through the back (extensors) or the front (flexors) of the end of the radius when they cross the wrist: approximate. The muscle meshes bend with the bones by a simple blend, so they can look pinched at the ends of the range.</p>
+</section>
+
+<section id="racket" class="lab-panel" aria-labelledby="h-racket" hidden>
+  <h2 id="h-racket">Racket hit</h2>
+  <p>Simulation's synthetic overhead stroke (H3 Tier B: a serve-like shape Simulation designed and calibrated to tennis serve data; not measured, and not a padel recording) replays here 20 times slower: the elbow straightens and the forearm turns towards thumb up. The wrist is held as scanned, as in the viewer. Watch the colours of the muscle lines through the stroke. For people, H3 is inconclusive: <a href="https://simulation.health.sovereignweb.site/runs/h3-tier-b/">see the run on Simulation</a>.</p>
+  <p class="caption">A different run, on the backhand, is where tennis and padel elbow come in:</p>
+  <div class="buttons">
+    <button type="button" data-play="overhead">Play the stroke</button>
+    <button type="button" data-pause>Pause</button>
+  </div>
+  <label for="scrub-racket">Through the stroke</label>
+  <input id="scrub-racket" class="scrub" data-scrub type="range" min="0" max="1" step="0.001" value="0">
+  <p id="contact" class="caption contact">In Simulation's synthetic backhand, the ball forces the wrist into flexion at contact, stretching the wrist extensors (ECRB). Direction only: the sizes in that run are not estimates of real play. <a href="https://simulation.health.sovereignweb.site/runs/h3-v0.2c/">See the run on Simulation</a>.</p>
+  <p class="caption">Lengthening or shortening of a straight-line stand-in, from the joint angles; not a muscle force or a measured activation.</p>
+</section>
+
+<section id="injury" class="lab-panel" aria-labelledby="h-injury" hidden>
+  <h2 id="h-injury">Injury view</h2>
+  <p class="caption">Lateral elbow tendinopathy (tennis or padel elbow) involves the tendon origin of the wrist extensors, mainly ECRB, at the lateral epicondyle. <a href="/padel/">Read more on the padel page.</a></p>
+  <ul class="plain keys">
+    <li><span class="sw sw-lateral" aria-hidden="true"></span> Lateral epicondyle: the common extensor origin, with ECRB brightest.</li>
+    <li><span class="sw sw-medial" aria-hidden="true"></span> Medial epicondyle: the common flexor origin (golfer's elbow), for contrast.</li>
+  </ul>
+  <div class="buttons">
+    <button type="button" data-preset="mills" aria-pressed="false">Mill's position</button>
+    <button type="button" data-preset="cozens" aria-pressed="false">Cozen's position</button>
+    <button type="button" data-preset="neutral" aria-pressed="false">Neutral</button>
+  </div>
+  <p id="preset-text" class="hint" aria-live="polite"></p>
+  <p class="note">These are positions clinicians use during an examination, shown here as poses only. This page does not ask you to test yourself; for a painful elbow, ask a clinician.</p>
+</section>
+
+<section id="exercises" class="lab-panel" aria-labelledby="h-exercises" hidden>
+  <h2 id="h-exercises">Exercises</h2>
+  <p class="caption">Exercise pictures, not a programme. A physiotherapist or doctor can say which exercises suit you and how much.</p>
+  <div class="buttons exercise-list" role="group" aria-label="Exercises">
+    <button type="button" data-play="isometric" aria-pressed="false">Isometric wrist extension</button>
+    <button type="button" data-play="eccentric" aria-pressed="false">Slow lowering (eccentric) wrist extension</button>
+    <button type="button" data-play="tyler" aria-pressed="false">Twist bar (Tyler twist)</button>
+    <button type="button" data-play="rotation" aria-pressed="false">Forearm rotation with a light weight</button>
+    <button type="button" data-play="grip" aria-pressed="false">Grip</button>
+  </div>
+  <div class="buttons"><button type="button" data-pause>Pause</button><button type="button" data-resume>Play</button></div>
+  <label for="scrub-exercise">Through the exercise</label>
+  <input id="scrub-exercise" class="scrub" data-scrub type="range" min="0" max="1" step="0.001" value="0">
+  <p id="exercise-text" aria-live="polite">Choose an exercise.</p>
+  <p id="exercise-live" class="live" aria-live="off"></p>
+  <p class="caption">Lengthening or shortening of a straight-line stand-in, from the joint angles; not a muscle force or a measured activation.</p>
+</section>
+
+<section id="my-elbow" class="lab-panel" aria-labelledby="h-mine" hidden>
+  <h2 id="h-mine">My elbow</h2>
+  <p class="note privacy">Kept only in this browser on this device. Nothing here is sent anywhere; visit counting never includes it.</p>
+  <h3>Where it hurts</h3>
+  <p>Click or tap the model to drop a pin where it hurts. Each pin stays on its bone, so it follows the pose.</p>
+  <ol id="pins" class="pins"></ol>
+  <p id="pins-empty" class="hint">No pins yet.</p>
+  <h3>Daily log</h3>
+  <form id="log-form" class="log-form">
+    <div><label for="log-date">Date</label><input id="log-date" name="date" type="date" required></div>
+    <div><label for="log-rest">Pain at rest (0 to 10)</label><input id="log-rest" name="rest" type="number" min="0" max="10" step="1" inputmode="numeric"></div>
+    <div><label for="log-activity">Pain with activity (0 to 10)</label><input id="log-activity" name="activity" type="number" min="0" max="10" step="1" inputmode="numeric"></div>
+    <div><label for="log-worst">Worst pain (0 to 10)</label><input id="log-worst" name="worst" type="number" min="0" max="10" step="1" inputmode="numeric"></div>
+    <div><label for="log-grip">Pain-free grip in kg (optional)</label><input id="log-grip" name="grip_kg" type="number" min="0" max="200" step="0.5" inputmode="decimal"></div>
+    <div class="wide"><label for="log-note">Note</label><textarea id="log-note" name="note" rows="2" maxlength="500"></textarea></div>
+    <div class="wide"><button type="submit">Save this day</button> <span id="log-saved" class="hint" aria-live="polite"></span></div>
+  </form>
+  <figure class="chart-wrap">
+    <svg id="chart" class="chart" viewBox="0 0 600 220" role="img" aria-labelledby="chart-title"><title id="chart-title">Pain scores over time</title></svg>
+    <figcaption class="chart-key"><span><span class="sw sw-rest" aria-hidden="true"></span> At rest</span> <span><span class="sw sw-activity" aria-hidden="true"></span> With activity</span> <span><span class="sw sw-worst" aria-hidden="true"></span> Worst</span></figcaption>
+  </figure>
+  <ul id="log-list" class="plain log-list"></ul>
+  <div class="buttons">
+    <button type="button" id="export">Export as a file</button>
+    <label class="file-button" for="import">Import from a file</label><input id="import" class="file-input" type="file" accept="application/json,.json">
+    <button type="button" id="wipe">Delete everything on this device</button>
+  </div>
+  <p id="mine-status" class="hint" aria-live="polite"></p>
+</section>
+
+<section id="code" class="lab-panel" aria-labelledby="h-code" hidden>
+  <h2 id="h-code">Code</h2>
+  <p>Everything on this page runs through one object, <code>window.elbow</code>, in your browser's console or below as a JSON list of commands.</p>
+  <ul class="plain api">
+    <li><code>elbow.state()</code>: the pose, layers, slice, view, mode, clip and muscle lines (never pins or the log).</li>
+    <li><code>elbow.set(joint, deg)</code>: joint is elbow_flex (0 to 130), pro_sup (-90 to 90), wrist_flex (-70 to 70) or wrist_dev (-25 to 35).</li>
+    <li><code>elbow.pose({elbow_flex, pro_sup, wrist_flex, wrist_dev})</code> or <code>elbow.pose('mills' | 'cozens' | 'neutral' | 'rest')</code>.</li>
+    <li><code>elbow.layer(name, on | opacity)</code>: skin, muscles, lines or bones; true, false or 0 to 1.</li>
+    <li><code>elbow.slice({axis: 'axial' | 'sagittal' | 'coronal', at: -1 to 1, thick: mm})</code>, or <code>elbow.slice(null)</code> to stop slicing.</li>
+    <li><code>elbow.view(name)</code>: arm, elbow, lateral, wrist (also front, side, medial).</li>
+    <li><code>elbow.mode(name)</code>: explore, muscles, racket, injury, exercises, mine, code.</li>
+    <li><code>elbow.play(name)</code>: overhead, isometric, eccentric, tyler, rotation, grip; <code>elbow.pause()</code>; <code>elbow.frame(t)</code> with t from 0 to 1 through the clip.</li>
+    <li><code>elbow.muscles()</code>: each line's name, length_change_pct, velocity (% of rest length per second) and working (lengthening, shortening, holding or resting).</li>
+    <li><code>elbow.pins()</code>, <code>elbow.log()</code>: read your own pins and log (only when you call them); <code>elbow.addPin({x, y, z, label, pain})</code> in metres in the model's frame; <code>elbow.clearPins()</code>.</li>
+    <li><code>elbow.commands([...])</code>: the same as the box below.</li>
+  </ul>
+  <label for="cmd">Commands (JSON)</label>
+  <textarea id="cmd" class="cmd" rows="5" spellcheck="false">[{"set":["wrist_flex",-30]},{"slice":{"axis":"axial","at":0.1}},{"play":"overhead"}]</textarea>
+  <div class="buttons"><button type="button" id="run">Run</button></div>
+  <p id="cmd-result" class="hint" aria-live="polite"></p>
+  <p class="hint">Commands can pose, show, slice, play and add or clear pins; none reads or exports your pins or log.</p>
+  <h3>elbow.state()</h3>
+  <pre id="state" class="state" tabindex="0"></pre>
+</section>
+</div>
+</div>
+
+<h2>Sources and credits</h2>
+<ul class="plain">
+<li>Bones and muscles: BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (release 4.0), as listed in <a href="/assets/models/LICENCES.json">LICENCES.json</a>; the skin and upper-arm muscles when that file lists them.</li>
+<li>Joints, ranges and the muscle lines: as on the <a href="/viewer/">viewer</a> page, which cites them.</li>
+<li>Stroke: Site__Health__Simulation, H3 Tier B v0.1, synthetic (designed, not measured); <a href="https://simulation.health.sovereignweb.site/runs/h3-v0.2c/">H3 v0.2c</a> for the direction at contact.</li>
+<li>3D: three.js r180 (MIT).</li>
+</ul>
+<p class="note">One adult reference anatomy, the right arm. Information, not medical advice: for an elbow problem, ask a clinician. The model runs in your browser; visits are counted (<a href="/policy/#counting">how</a>), and what you keep in My elbow is never counted or sent.</p>
+<footer>
+<p class="obs">This site counts visits without cookies: <a href="/policy/#counting">how</a>. <span data-sg-obs-panel></span></p>
+<nav class="site-links" aria-label="About this site">
+  <a href="/">Home</a>
+  <a href="/start/">Start here</a>
+  <a href="/admin/">How this site was made</a>
+  <a href="/policy/">How this site is governed</a>
+</nav>
+A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Elbow">github.com/SovereignWebsite/Site__Health__Elbow</a>.</footer>
+</main>
+</body>
+</html>
